@@ -2,11 +2,14 @@
 
 ADF is text policy. Its files do not run or authorize agents on their own.
 
+## First-time copy-paste onboarding
+Start with the complete [bootstrap + orchestrator and independent reviewer prompts in the README](../README.md#start-here--integrate-adf-into-a-new-project). The coding agent prepares the integration in the product repository, identifies missing inputs, and presents the plan before the owner grants external write/merge/automation authority. Keep the framework repo read-only during adoption.
+
 ## Owner setup
 1. Choose an immutable ADF revision (resolve the GitHub commit to full SHA). Make the private framework readable to each authorized agent, or copy the reviewed files into your project; do not embed tokens in prompts/repository.
 2. Install `AGENTS.md`, `rules/`, `prompts/`, applicable profiles and templates into `.adf/framework/` in the product repository, or use an equivalent read-only checkout. If using Git, clone the framework into a separate directory with normal authorized credentials and checkout the pinned commit. Do not copy its Git metadata. Record the SHA and confirm file contents match it. Keep the product root AGENTS.md pointing to that approved revision.
 3. Copy and complete project-config.yaml and project-AGENTS.md. Set exact named repo, allowed role permissions and actual commands. Commit through the product's approved process. Templates default to disabled external writes and merge. A config file or prompt alone cannot confer GitHub privileges; configure actual least-privilege access and protections separately. Leave unavailable capabilities OFF.
-4. Set worker count/model/cost cap (five implementation slots is the proposed default). Define scope, requirements, branch names, issue/PR marker, reviewer marker, evidence storage and language. Decide whether local fallback is enabled, without increasing billing.
+4. Set worker count, optional total active-agent cap, per-role provider/model, optional individual worker overrides and cost limits (five implementation slots is the proposed default). See [parallel agent policy](../rules/parallel-agents.md#models-and-concurrency). Explicit unavailable models must be held, not silently replaced. Define scope, requirements, branch names, issue/PR marker, reviewer marker, evidence storage and language. Decide whether local fallback is enabled, without increasing billing.
 5. Launch roles through the supported agent provider (Cursor, Codex, other or manual). Feed the pinned rules plus selected prompt and project config. If a provider has no worktree isolation, create separate clones/branches manually or lower concurrency. An existing PR owner retains its slot.
 
 ## Session starter
