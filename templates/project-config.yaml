@@ -24,7 +24,22 @@ naming:
 team:
   max_implementation_workers: 5
   max_total_agents: null  # optional cap including coordinator/QA/reviewer
-  preferred_model: null   # owner-approved; do not infer availability
+  preferred_model: null   # optional legacy/global owner-approved default
+  preferred_provider: null
+  # Use exact model names/IDs and provider names supported by the runtime.
+  # null inherits the approved defaults; "default" means owner accepts
+  # that provider/runtime's default. Explicit unavailable models HOLD.
+  role_models:
+    orchestrator: { provider: null, model: null }
+    developer: { provider: null, model: null }
+    qa: { provider: null, model: null }
+    reviewer: { provider: null, model: null }
+    pr_maintenance: { provider: null, model: null }
+  # Worker slot overrides (optional), e.g.:
+  # worker_model_overrides:
+  #   worker-2: { provider: "OWNER_APPROVED_PROVIDER", model: "OWNER_APPROVED_MODEL" }
+  worker_model_overrides: {}
+  unavailable_model_policy: "hold" # no silent substitution
   one_writer_per_branch: true
   one_isolated_workspace_per_worker: true
   ownership_ledger: "REQUIRED_LOCATION_OR_ORCHESTRATOR_RECORD"
