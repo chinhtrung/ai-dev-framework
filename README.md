@@ -1,4 +1,4 @@
-# MonkeyRex — AI Development Framework
+# MonkeyRex — Lightweight AI Development Framework
 
 <p align="center">
   <img src="assets/monkeyrex.png" alt="MonkeyRex: a monkey riding a friendly green T-Rex" width="220" />
@@ -8,11 +8,20 @@
 
 **v1.0.0 · Continuously refined through real personal software projects**
 
-**Plugin workflow for AI-powered software development.**
+**A lightweight, token-conscious plugin workflow for AI-powered software development.**
 
 Bring your idea and your existing AI coding agent. MonkeyRex supplies the reusable operating rules, onboarding, multi-agent coordination, QA and independent review — for games, web apps or other software projects. No framework-specific SDK, installer or manual rule copying is required.
 
 The monkey represents **you, the project owner**. The dinosaurs represent your AI agents: you set the direction, the orchestrator coordinates the team, and the agents build, test and review under your authority. Add more dinosaurs when your project needs more capacity — five development agents by default, with QA and independent review alongside them.
+
+## 🪶 Lightweight by design
+
+- **No extra runtime:** reuse your existing coding agents — no framework-specific SDK, daemon or orchestration service.
+- **Focused context:** load relevant rules, role prompts, issue requirements and affected code instead of repeatedly scanning the entire project.
+- **Less duplicated work:** reuse approved project settings, keep one owner per PR, and review deltas and changed evidence instead of starting over.
+- **Scale when needed:** choose the agent count and models that fit your project and budget.
+
+Designed to reduce unnecessary token use and coordination overhead without weakening QA, independent review or required tests. Actual token consumption depends on the task, agent runtime, models and concurrency; no comparative savings have been benchmarked.
 
 ## 🔌 Plug in the workflow
 
