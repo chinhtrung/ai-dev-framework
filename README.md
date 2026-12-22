@@ -1,10 +1,18 @@
-# 🤖 AI Development Framework (ADF)
+# AI Development Framework (ADF)
+
+<p align="center">
+  <img src="assets/monkeyrex.png" alt="MonkeyRex: a monkey riding a friendly green T-Rex" width="220" />
+</p>
+
+<p align="center"><strong>MonkeyRex — You lead. Your AI agents build.</strong></p>
 
 **v1.0.0 · Continuously refined through real personal software projects**
 
 **Plugin workflow for AI-powered software development.**
 
 Bring your idea and your existing AI coding agent. ADF supplies the reusable operating rules, onboarding, multi-agent coordination, QA and independent review — for games, web apps or other software projects. No framework-specific SDK, installer or manual rule copying is required.
+
+The monkey represents **you, the project owner**. The dinosaurs represent your AI agents: you set the direction, the orchestrator coordinates the team, and the agents build, test and review under your authority. Add more dinosaurs when your project needs more capacity — five development agents by default, with QA and independent review alongside them.
 
 ## 🔌 Plug in the workflow
 
