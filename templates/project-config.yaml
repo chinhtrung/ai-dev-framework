@@ -22,7 +22,8 @@ naming:
   technical_language: "English"
   owner_update_language: "REQUIRED_LANGUAGE"
 team:
-  max_implementation_workers: 5
+  max_implementation_workers: 5 # owner may approve any supported positive count
+  qa_mode: "integrated" # integrated | separate (owner-launched QA)
   max_total_agents: null  # optional cap including coordinator/QA/reviewer
   preferred_model: null   # optional legacy/global owner-approved default
   preferred_provider: null
