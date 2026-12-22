@@ -6,6 +6,46 @@ A vendor-neutral, repository-driven operating model for AI-assisted software del
 
 ## The operating model
 
+```mermaid
+flowchart TD
+    Owner["Project Owner<br/>Product vision · Requirements · Authorization"]
+    Orchestrator["AI Orchestrator<br/>Assignments · Dependencies · Progress"]
+    subgraph Workers["Parallel implementation — 5 workers by default"]
+        direction LR
+        A1["Agent 1"]
+        A2["Agent 2"]
+        A3["Agent 3"]
+        A4["Agent 4"]
+        A5["Agent 5"]
+    end
+    QA["QA & Testing<br/>Regression · E2E · CI · Exact-head evidence"]
+    Review["Independent Reviewer<br/>Code review · Quality gates · Safe merge"]
+    Main["Main Branch"]
+
+    Owner --> Orchestrator
+    Orchestrator --> A1 & A2 & A3 & A4 & A5
+    A1 & A2 & A3 & A4 & A5 --> QA
+    QA --> Review
+    Review -->|All gates pass and merge authorized| Main
+    Review -.->|Fixes or evidence required| Orchestrator
+
+    classDef owner fill:#334155,stroke:#64748b,color:#ffffff
+    classDef coordinator fill:#2563eb,stroke:#1d4ed8,color:#ffffff
+    classDef worker fill:#374151,stroke:#6b7280,color:#ffffff
+    classDef qa fill:#0f766e,stroke:#115e59,color:#ffffff
+    classDef reviewer fill:#7c3aed,stroke:#6d28d9,color:#ffffff
+    classDef main fill:#15803d,stroke:#166534,color:#ffffff
+    class Owner owner
+    class Orchestrator coordinator
+    class A1,A2,A3,A4,A5 worker
+    class QA qa
+    class Review reviewer
+    class Main main
+```
+
+Each implementation worker owns an independent issue, internal branch, and isolated workspace. The reviewer sends unresolved work back to its existing owner through the orchestrator; only independently verified, authorized changes reach the target branch.
+
+
 1. The **owner** defines product intent, grants explicit authority and sets the budget.
 2. The **orchestrator** maintains a dependency-aware issue queue and assigns up to five implementation workers by default.
 3. Each **developer** owns one issue/PR and one isolated branch/worktree; existing PRs come first.
