@@ -1,0 +1,42 @@
+name: Contribution checks
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  pr-size:
+    name: PR size (max 2000 lines)
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check complete PR additions and deletions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          url = f"{os.environ['GITHUB_API_URL']}/repos/{os.environ['GITHUB_REPOSITORY']}/pulls/{int(os.environ['PR_NUMBER'])}"
+          request = urllib.request.Request(url, headers={
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+          })
+          with urllib.request.urlopen(request, timeout=30) as response:
+              pr = json.load(response)
+          if pr["head"]["sha"] != os.environ["EXPECTED_HEAD"]:
+              raise SystemExit("PR head has changed; wait for the new check.")
+          additions, deletions = pr["additions"], pr["deletions"]
+          total = additions + deletions
+          print(f"PR changes: {additions} additions + {deletions} deletions = {total}")
+          if total > 2000:
+              raise SystemExit("Scope hold: split this PR into independent changes of at most 2000 lines.")
+          PY

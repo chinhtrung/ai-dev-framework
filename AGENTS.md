@@ -26,3 +26,6 @@ Read this file, the project config, the applicable product requirements, and the
 - Use the product's applicable profile and role prompt. A project can strengthen these gates; weakening requires explicit human-approved exception.
 
 Return clear, truthful status, links and full SHA; announce meaningful changes or blockers, not repeated unchanged status.
+
+## Contributing to this framework repository
+When changing `chinhtrung/ai-dev-framework` itself, follow [CONTRIBUTING.md](CONTRIBUTING.md): maximum 2,000 total changed lines per PR, direct GitHub approval by @chinhtrung, no self-approval or bypass. This repository-specific limit does not replace the 3,000-line default for adopting projects. Agents must not merge framework contributions on the maintainer's behalf.

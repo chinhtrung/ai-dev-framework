@@ -2,11 +2,13 @@
 
 **v1.0.0 · Continuously refined through real personal software projects**
 
-A reusable, vendor-neutral workflow for developing games, web applications and other software with AI agents — from idea to tested, independently reviewed pull requests.
+**Plugin workflow for AI-powered software development.**
 
-## 🚀 Quick start
+Bring your idea and your existing AI coding agent. ADF supplies the reusable operating rules, onboarding, multi-agent coordination, QA and independent review — for games, web apps or other software projects. No framework-specific SDK, installer or manual rule copying is required.
 
-Open your project in Cursor, Codex or another agent that can read GitHub. Give it access to this framework (currently a private repository), describe your idea, and paste:
+## 🔌 Plug in the workflow
+
+Open your project in Cursor, Codex or another agent that can read GitHub. Describe your idea and paste this single instruction into your agent:
 
 ```text
 Use https://github.com/chinhtrung/ai-dev-framework as the development
@@ -15,7 +17,9 @@ set up the agents according to its rules, and summarize the proposed
 workflow and team for me before starting.
 ```
 
-That's it. No manual copying of individual rules or long configuration prompt. The agent discovers your current project, loads a pinned framework revision, prepares the configuration, and asks you to confirm the team.
+**One prompt → discover → configure → confirm → run.**
+
+The agent reads ADF, discovers your project, pins the framework revision, and proposes the team and permissions. Once you confirm, it prepares the integration and starts supported agents. No manual copying of individual rules.
 
 **Expected first reply from the agent:**
 
@@ -100,10 +104,18 @@ Five means five implementation slots, not five total processes. With a dedicated
 - Independent exact-head review and verified CI/test evidence.
 - No unauthorized spending, permissions, background monitoring or merge.
 
+## 🤝 Contribute to ADF
+
+Contributions are welcome through pull requests. For this framework repository only:
+
+- One independent change per PR; maximum **2,000 changed lines** (additions + deletions, including documentation and tests).
+- Every PR requires direct approval from the maintainer, **@chinhtrung**. No self-approval, direct pushes to `main`, or force merges.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution checklist. The framework's 3,000-line default for adopting projects is separate from this stricter contribution limit.
+
 ## 📚 Reference
 
 - [Master onboarding prompt](prompts/master.md) · [Detailed setup](docs/bootstrap.md) · [Project config](templates/project-config.yaml)
 - [Mandatory agent rules](AGENTS.md) · [All role prompts](prompts/) · [Core policies](rules/)
 - [Templates](templates/) · [Acceptance scenarios](docs/acceptance-scenarios.md)
 
-ADF is a prompt-driven, plugin-like integration, not an installed executable plugin. It works through the capabilities and permissions of your agent runtime. Keep framework access read-only during adoption; pin the reviewed revision, and explicitly authorize product writes or automation before enabling them.
+ADF is a prompt-driven **plugin workflow**, not an installed executable plugin. It works through the capabilities and permissions of your agent runtime. Keep framework access read-only during adoption; pin the reviewed revision, and explicitly authorize product writes or automation before enabling them.
