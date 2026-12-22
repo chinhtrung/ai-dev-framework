@@ -2,7 +2,7 @@
 # not an executable workflow or an authorization grant. Replace required values.
 schema_version: "1.0.0"
 framework:
-  repository: "chinhtrung/ai-dev-framework"
+  repository: "chinhtrung/monkeyrex"
   revision: "REQUIRED_FULL_COMMIT_SHA"
   local_rules_path: ".adf/framework"
 project:

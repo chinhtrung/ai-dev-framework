@@ -1,4 +1,4 @@
-# Mandatory AI Development Framework policy (v1.0.0)
+# Mandatory MonkeyRex policy (v1.0.0)
 
 For first-time product adoption (including a request containing only the framework URL), follow [the master onboarding prompt](prompts/master.md) before dispatching agents. Ask the owner to confirm the default five implementation workers or a different count, QA integration mode, model preferences and any total-agent cap. For an already configured project, reuse its approved settings.
 
@@ -28,4 +28,4 @@ Read this file, the project config, the applicable product requirements, and the
 Return clear, truthful status, links and full SHA; announce meaningful changes or blockers, not repeated unchanged status.
 
 ## Contributing to this framework repository
-When changing `chinhtrung/ai-dev-framework` itself, follow [CONTRIBUTING.md](CONTRIBUTING.md): maximum 2,000 total changed lines per PR, direct GitHub approval by @chinhtrung, no self-approval or bypass. This repository-specific limit does not replace the 3,000-line default for adopting projects. Agents must not merge framework contributions on the maintainer's behalf.
+When changing `chinhtrung/monkeyrex` itself, follow [CONTRIBUTING.md](CONTRIBUTING.md): maximum 2,000 total changed lines per PR, direct GitHub approval by @chinhtrung, no self-approval or bypass. This repository-specific limit does not replace the 3,000-line default for adopting projects. Agents must not merge framework contributions on the maintainer's behalf.

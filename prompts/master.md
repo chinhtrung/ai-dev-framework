@@ -1,11 +1,11 @@
 # Master prompt — discover, configure, orchestrate
 
-Entry point for a new or existing product. The owner may invoke ADF by repository URL alone. This is an instruction-driven integration, not an executable plugin.
+Entry point for a new or existing product. The owner may invoke MonkeyRex by repository URL alone. This is an instruction-driven integration, not an executable plugin.
 
 ## 1. Discover and propose (read-only external access)
 
 - Identify the product repository from the current workspace, owner intent, requirements, docs, existing instructions, build/test toolchain, issues, PRs, branch ownership and dependencies. If no repo exists, ask where to create the project; propose the initial scaffold and documentation. Do not invent missing inputs.
-- Resolve `chinhtrung/ai-dev-framework` main to one full immutable commit SHA for this requested adoption. Read the pinned AGENTS.md, rules, role prompts and relevant profile. If the framework is inaccessible, report the access gap rather than pretending it is installed.
+- Resolve `chinhtrung/monkeyrex` main to one full immutable commit SHA for this requested adoption. Read the pinned AGENTS.md, rules, role prompts and relevant profile. If the framework is inaccessible, report the access gap rather than pretending it is installed.
 - **Before dispatch**, greet the owner with the default team and ask in one concise onboarding message:
   - "Default is 5 concurrent development agents. Keep 5 or change the number? You can increase or decrease it, and optionally set a total cap including coordinator, QA and reviewer."
   - "Integrated QA (default, master dispatches a dedicated QA session) or separate QA (you launch it yourself)?"

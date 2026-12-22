@@ -1,6 +1,6 @@
-# 🤝 Contributing to AI Development Framework
+# 🤝 Contributing to MonkeyRex — AI Development Framework
 
-Thank you for helping improve ADF. The rules below apply to contributions to **chinhtrung/ai-dev-framework itself**, not to projects adopting ADF.
+Thank you for helping improve MonkeyRex. The rules below apply to contributions to **chinhtrung/monkeyrex itself**, not to projects adopting MonkeyRex.
 
 ## Pull request process
 
@@ -18,4 +18,4 @@ Thank you for helping improve ADF. The rules below apply to contributions to **c
 - The contributor cannot approve their own PR; AI-generated reviews or approval comments are not substitutes for the maintainer's actual GitHub approval.
 - Never include credentials, private project information or unrelated generated artifacts.
 
-The maintainer decides whether to merge. ADF's default scope limit for downstream projects remains 3,000 lines; this repository uses the stricter 2,000-line contribution limit.
+The maintainer decides whether to merge. MonkeyRex's default scope limit for downstream projects remains 3,000 lines; this repository uses the stricter 2,000-line contribution limit.
