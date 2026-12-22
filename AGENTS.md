@@ -1,5 +1,7 @@
 # Mandatory AI Development Framework policy (v1.0.0)
 
+For first-time product adoption (including a request containing only the framework URL), follow [the master onboarding prompt](prompts/master.md) before dispatching agents. Ask the owner to confirm the default five implementation workers or a different count, QA integration mode, model preferences and any total-agent cap. For an already configured project, reuse its approved settings.
+
 Read this file, the project config, the applicable product requirements, and the role-specific prompt before acting. The normative rules are the files in [rules/](rules/). Read only relevant project code and docs; do not repeatedly audit unrelated modules.
 
 ## Authority
