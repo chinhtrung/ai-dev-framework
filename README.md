@@ -2,7 +2,7 @@
 
 Version: **1.0.0** · Status: initial reusable policy baseline
 
-A vendor-neutral, repository-driven operating model for AI-assisted software delivery. It codifies lessons from Monkeys No Rules without carrying over its product requirements, account-specific billing details, or one-time baseline exceptions.
+A vendor-neutral, repository-driven operating model for AI-assisted software delivery. The framework is actively developed and continuously refined through hands-on experience across personal software projects. Its workflows are iteratively optimized for reliable delivery, effective multi-agent collaboration, maintainability, and efficient use of time and computing resources — without compromising independent verification or quality gates.
 
 ## The operating model
 
@@ -53,6 +53,6 @@ See [bootstrap and runtime setup](docs/bootstrap.md) and [acceptance scenarios](
 
 ## What this repository does not do
 
-It does not install agents, start GitHub Actions, grant merge permissions, or activate automations by itself. The generic defaults are conservative: automated write and merge authority must be explicitly granted for a named product repository. The historical Monkeys No Rules PR #2 exception is not part of ADF.
+It does not install agents, start GitHub Actions, grant merge permissions, or activate automations by itself. The generic defaults are conservative: automated write and merge authority must be explicitly granted for a named product repository. Project-specific requirements, billing arrangements, and one-time exceptions do not carry over between projects.
 
 Use this baseline, adapt project-specific commands, keep evidence honest, and version policy changes through independent review.
