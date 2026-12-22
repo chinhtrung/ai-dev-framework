@@ -1,0 +1,79 @@
+# Copy to .adf/project.yaml. This is a human-reviewed configuration template,
+# not an executable workflow or an authorization grant. Replace required values.
+schema_version: "1.0.0"
+framework:
+  repository: "chinhtrung/ai-dev-framework"
+  revision: "REQUIRED_FULL_COMMIT_SHA"
+  local_rules_path: ".adf/framework"
+project:
+  repository: "REQUIRED_OWNER/REPOSITORY"
+  target_branch: "main"
+  profile: "none"   # none | game | web | approved custom profile
+  requirements:
+    - "REQUIRED_PATH_TO_PRODUCT_REQUIREMENTS"
+  architecture:
+    - "REQUIRED_PATH_TO_ARCHITECTURE"
+  acceptance_docs: []
+naming:
+  pr_prefix: "[Agent]"
+  issue_agent_tag: "[Agent]"
+  issue_title_format: "[P#][Agent] Summary"
+  reviewer_marker: "ADF Reviewer"  # renders as [ADF Reviewer]
+  technical_language: "English"
+  owner_update_language: "REQUIRED_LANGUAGE"
+team:
+  max_implementation_workers: 5
+  max_total_agents: null  # optional cap including coordinator/QA/reviewer
+  preferred_model: null   # owner-approved; do not infer availability
+  one_writer_per_branch: true
+  one_isolated_workspace_per_worker: true
+  ownership_ledger: "REQUIRED_LOCATION_OR_ORCHESTRATOR_RECORD"
+scope:
+  max_pr_changed_lines: 3000
+  one_logical_change_per_pr: true
+  allow_stacked_prs: true
+testing:
+  toolchain: "REQUIRED_PINNED_VERSIONS"
+  # Populate actual commands. Every required category must be covered or
+  # documented as inapplicable by owner; [] is not a waiver.
+  required_base_commands: []
+  required_e2e_commands: []
+  required_categories:
+    - lint_static_analysis
+    - typecheck_compile
+    - unit_integration
+    - build
+    - end_to_end_smoke
+  approved_inapplicable_categories: [] # category + rationale + approval record
+  issue_specific_regressions_required: true
+  exact_head_clean_checkout_required: true
+ci:
+  provider: "github-actions"
+  relevant_events: ["pull_request", "push"]
+  required_check_names: [] # inventory explicitly; provider gates also apply
+  quota_policy: "included-only"
+  allow_paid_runners: false
+  allow_paid_overages: false
+  local_fallback_enabled: false
+  fallback_requires_verified_billing_not_started: true
+authority:
+  repository_allowlist: [] # owner must grant named repository before any write
+  authorized_reviewer_identity: null
+  create_issues: false
+  post_review_comments: false
+  resolve_review_threads: false # by verified assigned implementer only
+  correct_missing_pr_prefix: false
+  merge_enabled: false
+  merge_method: "merge"
+  expected_head_sha_required: true
+  bypass_platform_protection: false
+  owner_approval_record: null
+automation:
+  enabled: false # real runtime installation required
+  webhook_grace_minutes: 10
+  catch_up_minutes: 60
+  active_session_poll_minutes: 5
+  overdue_review_minutes: 120 # proposed starting default; owner may tune
+  suppress_unchanged_updates: true
+  persistent_webhooks: true
+exceptions: [] # owner-authorized scoped records only; none inherited

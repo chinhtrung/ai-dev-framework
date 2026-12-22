@@ -1,0 +1,33 @@
+# Test evidence — exact-head record
+
+- Repository / PR / issue:
+- Full HEAD SHA:
+- Branch:
+- Base SHA used for scope:
+- Test start/end (UTC):
+- Clean status at test start: output of `git status --porcelain` (empty expected); include command and output. If generated files appear later, explain and verify no tested-source changes.
+- `git rev-parse HEAD` output:
+- Worktree/checkout isolation:
+- OS / architecture / runtime / dependency manager / browser / container versions:
+- Install/build prerequisites, lockfile, test config and environment relevant to outcome (no secrets):
+
+| Command (exact) | Exit code | Passed / failed / skipped | Result | Full log or artifact link |
+| --- | --- | --- | --- | --- |
+| <required base command> | <code> | <counts> | PASS/FAIL/UNVERIFIED | <link> |
+| <required E2E command> | <code> | <counts> | PASS/FAIL/UNVERIFIED | <link> |
+| <issue regression/acceptance command> | <code> | <counts> | PASS/FAIL/UNVERIFIED | <link> |
+
+## Regression / acceptance
+- Pre-fix reproduction or negative witness:
+- Exact code/test path and assertion:
+- Positive, negative, edge/lifecycle and production path evidence as applicable:
+- Criterion-by-criterion conclusion and links:
+
+## CI
+- Exact-head PR/push run links and actual status/conclusion:
+- Relevant job logs:
+- If local fallback is enabled: direct current evidence that quota/billing prevented job start, actual unavailable run status, and all replacement local command outputs. Never label CI green.
+- Failed/skipped/unrun/mismatched checks and reason:
+- Limitations and remaining unverified criteria:
+
+Attach complete appropriate logs via approved private artifact storage. Summary alone is not evidence. Reviewer must verify independently.
