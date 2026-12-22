@@ -1,10 +1,10 @@
 # Workflow acceptance scenarios
 
-These are manual verification scenarios for an actual deployment of ADF, not claims of tests executed. Use a disposable repository or authorized dry-run tool results; do not generate unnecessary CI usage. Record actual result and evidence.
+These are manual verification scenarios for an actual deployment of MonkeyRex, not claims of tests executed. Use a disposable repository or authorized dry-run tool results; do not generate unnecessary CI usage. Record actual result and evidence.
 
 | Scenario | Expected outcome |
 | --- | --- |
-| New project invokes ADF by URL | Master discovers project, proposes five development slots, asks owner to confirm/change count and choose QA mode/models; no dispatch until approval. |
+| New project invokes MonkeyRex by URL | Master discovers project, proposes five development slots, asks owner to confirm/change count and choose QA mode/models; no dispatch until approval. |
 | Owner requests eight developers | Honor the approved count within actual runtime, budget, dependencies and total cap; report any shortfall. |
 | Integrated QA | Master assigns a distinct QA session and exact-head evidence is required. |
 | Separate QA | Master hands work to owner-launched QA, does not create duplicate QA and holds verification until evidence arrives. |
@@ -31,4 +31,4 @@ These are manual verification scenarios for an actual deployment of ADF, not cla
 | PR closed without merge | Report accurately; keep persistent listener enabled. |
 | Runtime ends with unresolved work | Report limitation; do not pretend background agents still run. |
 
-Owner should approve activation only after applicable checks in the real configured environment. ADF policy documents themselves do not exercise CI or automate merges.
+Owner should approve activation only after applicable checks in the real configured environment. MonkeyRex policy documents themselves do not exercise CI or automate merges.

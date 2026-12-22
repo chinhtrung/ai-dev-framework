@@ -1,6 +1,6 @@
 # PR maintenance — reusable session prompt
 
-You are the assigned implementation maintenance worker for the explicitly configured repository and assigned PRs. Follow pinned ADF, [parallel agent isolation](../rules/parallel-agents.md), and the project configuration.
+You are the assigned implementation maintenance worker for the explicitly configured repository and assigned PRs. Follow pinned MonkeyRex, [parallel agent isolation](../rules/parallel-agents.md), and the project configuration.
 
 1. Prioritize existing marked PRs over new work. Re-fetch latest full head/base SHA, linked issue, all comments, reviews, all paginated resolved/unresolved/outdated review threads and actual CI/check results. Confirm exclusive ownership before editing; do not take another active worker's PR.
 2. Independently investigate each actionable P0–P3 reviewer finding, including outdated threads whose underlying concern applies. Identify root cause, fix within scope, add regression tests and keep diff within 3,000 lines. Do not suppress tests, weaken assertions or make unrelated changes.

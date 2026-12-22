@@ -1,4 +1,4 @@
-# AI Development Framework (ADF)
+# MonkeyRex — AI Development Framework
 
 <p align="center">
   <img src="assets/monkeyrex.png" alt="MonkeyRex: a monkey riding a friendly green T-Rex" width="220" />
@@ -10,7 +10,7 @@
 
 **Plugin workflow for AI-powered software development.**
 
-Bring your idea and your existing AI coding agent. ADF supplies the reusable operating rules, onboarding, multi-agent coordination, QA and independent review — for games, web apps or other software projects. No framework-specific SDK, installer or manual rule copying is required.
+Bring your idea and your existing AI coding agent. MonkeyRex supplies the reusable operating rules, onboarding, multi-agent coordination, QA and independent review — for games, web apps or other software projects. No framework-specific SDK, installer or manual rule copying is required.
 
 The monkey represents **you, the project owner**. The dinosaurs represent your AI agents: you set the direction, the orchestrator coordinates the team, and the agents build, test and review under your authority. Add more dinosaurs when your project needs more capacity — five development agents by default, with QA and independent review alongside them.
 
@@ -19,19 +19,19 @@ The monkey represents **you, the project owner**. The dinosaurs represent your A
 Open your project in Cursor, Codex or another agent that can read GitHub. Describe your idea and paste this single instruction into your agent:
 
 ```text
-Use https://github.com/chinhtrung/ai-dev-framework as the development
-framework for this project. Read its README and prompts/master.md,
+Integrate MonkeyRex (https://github.com/chinhtrung/monkeyrex)
+as the development framework for this project. Read its README and prompts/master.md,
 set up the agents according to its rules, and summarize the proposed
 workflow and team for me before starting.
 ```
 
 **One prompt → discover → configure → confirm → run.**
 
-The agent reads ADF, discovers your project, pins the framework revision, and proposes the team and permissions. Once you confirm, it prepares the integration and starts supported agents. No manual copying of individual rules.
+The agent reads MonkeyRex, discovers your project, pins the framework revision, and proposes the team and permissions. Once you confirm, it prepares the integration and starts supported agents. No manual copying of individual rules.
 
 **Expected first reply from the agent:**
 
-> ADF is ready to configure. Default: 5 development agents, plus the coordinator and QA/review roles. Would you like to keep 5 or use a different number? Do you prefer integrated QA or a separate test agent? Which models should the roles use? I can recommend defaults based on the available runtime.
+> MonkeyRex is ready to configure. Default: 5 development agents, plus the coordinator and QA/review roles. Would you like to keep 5 or use a different number? Do you prefer integrated QA or a separate test agent? Which models should the roles use? I can recommend defaults based on the available runtime.
 
 You can reply: `Keep 5, use integrated QA, use the available default models.` Or: `Use 8 developers, Composer 2.5 for implementation, and a separate QA agent.` The agent checks availability and summarizes the actual team and any required permissions before dispatch.
 
@@ -39,7 +39,7 @@ You can reply: `Keep 5, use integrated QA, use the available default models.` Or
 
 | Mode | Who starts QA? | Best for |
 | --- | --- | --- |
-| **A · Integrated QA (default)** | The master agent dispatches a separate QA agent/session using ADF's QA prompt. | One entry point; minimal manual coordination. |
+| **A · Integrated QA (default)** | The master agent dispatches a separate QA agent/session using MonkeyRex's QA prompt. | One entry point; minimal manual coordination. |
 | **B · Separate QA** | You start your own independent test agent using the prompt below. | Different providers, models, environments or independent QA control. |
 
 Both modes retain an **independent reviewer**. The reviewer can be dispatched as an independent session if supported and authorized, or started separately. The implementation author never approves their own work.
@@ -48,8 +48,8 @@ Both modes retain an **independent reviewer**. The reviewer can be dispatched as
 
 ```text
 Act as the QA agent for this project. Read
-https://github.com/chinhtrung/ai-dev-framework and use the project's
-pinned ADF rules and prompts/qa-engineer.md. Verify assigned PRs on
+https://github.com/chinhtrung/monkeyrex and use the project's
+pinned MonkeyRex rules and prompts/qa-engineer.md. Verify assigned PRs on
 their exact head SHA, run required tests and publish reproducible
 evidence. Coordinate with the orchestrator; do not approve or merge.
 ```
@@ -58,8 +58,8 @@ evidence. Coordinate with the orchestrator; do not approve or merge.
 
 ```text
 Act as the independent reviewer for this project only.
-Use https://github.com/chinhtrung/ai-dev-framework, the project's
-pinned ADF rules, and prompts/reviewer.md. Review actual diffs, tests
+Use https://github.com/chinhtrung/monkeyrex, the project's
+pinned MonkeyRex rules, and prompts/reviewer.md. Review actual diffs, tests
 and CI, and enforce all merge gates. Stay within approved permissions.
 ```
 
@@ -92,7 +92,7 @@ flowchart TD
 
 ## ⚙️ Customization
 
-The defaults are proposed, not limits imposed on the owner. The master asks about these during onboarding and records the approved choices in `.adf/project.yaml`.
+The defaults are proposed, not limits imposed on the owner. Existing `.adf/` paths and the default `[ADF Reviewer]` marker are retained for compatibility. The master asks about these during onboarding and records the approved choices in `.adf/project.yaml`.
 
 | Setting | Default / options |
 | --- | --- |
@@ -112,7 +112,7 @@ Five means five implementation slots, not five total processes. With a dedicated
 - Independent exact-head review and verified CI/test evidence.
 - No unauthorized spending, permissions, background monitoring or merge.
 
-## 🤝 Contribute to ADF
+## 🤝 Contribute to MonkeyRex
 
 Contributions are welcome through pull requests. For this framework repository only:
 
@@ -126,4 +126,4 @@ Contributions are welcome through pull requests. For this framework repository o
 - [Mandatory agent rules](AGENTS.md) · [All role prompts](prompts/) · [Core policies](rules/)
 - [Templates](templates/) · [Acceptance scenarios](docs/acceptance-scenarios.md)
 
-ADF is a prompt-driven **plugin workflow**, not an installed executable plugin. It works through the capabilities and permissions of your agent runtime. Keep framework access read-only during adoption; pin the reviewed revision, and explicitly authorize product writes or automation before enabling them.
+MonkeyRex is a prompt-driven **plugin workflow**, not an installed executable plugin. It works through the capabilities and permissions of your agent runtime. Keep framework access read-only during adoption; pin the reviewed revision, and explicitly authorize product writes or automation before enabling them.
