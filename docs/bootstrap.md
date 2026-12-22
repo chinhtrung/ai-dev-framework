@@ -3,13 +3,13 @@
 ADF is text policy. Its files do not run or authorize agents on their own.
 
 ## First-time copy-paste onboarding
-Start with the complete [bootstrap + orchestrator and independent reviewer prompts in the README](../README.md#start-here--integrate-adf-into-a-new-project). The coding agent prepares the integration in the product repository, identifies missing inputs, and presents the plan before the owner grants external write/merge/automation authority. Keep the framework repo read-only during adoption.
+Start with the short [Quick start prompt in the README](../README.md#-quick-start) and follow [prompts/master.md](../prompts/master.md). The coding agent prepares the integration in the product repository, identifies missing inputs, and presents the plan before the owner grants external write/merge/automation authority. Keep the framework repo read-only during adoption.
 
 ## Owner setup
 1. Choose an immutable ADF revision (resolve the GitHub commit to full SHA). Make the private framework readable to each authorized agent, or copy the reviewed files into your project; do not embed tokens in prompts/repository.
 2. Install `AGENTS.md`, `rules/`, `prompts/`, applicable profiles and templates into `.adf/framework/` in the product repository, or use an equivalent read-only checkout. If using Git, clone the framework into a separate directory with normal authorized credentials and checkout the pinned commit. Do not copy its Git metadata. Record the SHA and confirm file contents match it. Keep the product root AGENTS.md pointing to that approved revision.
 3. Copy and complete project-config.yaml and project-AGENTS.md. Set exact named repo, allowed role permissions and actual commands. Commit through the product's approved process. Templates default to disabled external writes and merge. A config file or prompt alone cannot confer GitHub privileges; configure actual least-privilege access and protections separately. Leave unavailable capabilities OFF.
-4. Set worker count, optional total active-agent cap, per-role provider/model, optional individual worker overrides and cost limits (five implementation slots is the proposed default). See [parallel agent policy](../rules/parallel-agents.md#models-and-concurrency). Explicit unavailable models must be held, not silently replaced. Define scope, requirements, branch names, issue/PR marker, reviewer marker, evidence storage and language. Decide whether local fallback is enabled, without increasing billing.
+4. Ask the owner to confirm or change the five proposed implementation slots, any total active-agent cap, integrated vs separate QA mode, per-role provider/model, optional individual worker overrides and cost limits. The count is not capped at five; it is limited by the approved configuration and actual runtime capacity. See [parallel agent policy](../rules/parallel-agents.md#models-and-concurrency). Explicit unavailable models must be held, not silently replaced. Define scope, requirements, branch names, issue/PR marker, reviewer marker, evidence storage and language. Decide whether local fallback is enabled, without increasing billing.
 5. Launch roles through the supported agent provider (Cursor, Codex, other or manual). Feed the pinned rules plus selected prompt and project config. If a provider has no worktree isolation, create separate clones/branches manually or lower concurrency. An existing PR owner retains its slot.
 
 ## Session starter
@@ -17,12 +17,15 @@ Copy to your chosen orchestrator after filling the placeholders:
 ```text
 Work only in <owner/repo>. Read AGENTS.md and .adf/project.yaml.
 Load the pinned ADF revision <full SHA> and follow prompts/orchestrator.md.
-Use at most five implementation slots (or approved config), retain active PR
+Use at most the approved implementation worker count (default five), retain active PR
 owners, and prioritize existing PR feedback. Give each worker its own issue,
 internal branch and isolated workspace. Dispatch only actual supported
 agents/models, and verify exclusive assignment. Follow ADF evidence and
 independent review gates. Do not authorize yourselves to merge or spend.
 ```
+
+## QA integration
+Integrated (default): master dispatches a distinct QA agent/session with [qa-engineer.md](../prompts/qa-engineer.md) and the exact-head queue if supported and authorized. Separate: owner starts QA independently with the same prompt and pinned config; orchestrator hands off tasks, waits for evidence and does not launch duplicate QA. Required tests and independent review gates are identical in both modes. A missing runtime capability is a blocker to the affected gate, not permission to skip it.
 
 ## Configure review and catch-up
 Create a separate independent reviewer with actual read authority and, only if granted, issue/comment/merge permissions. Configure supported PR/review/check event listeners with repository filter and deduplication. Use the reviewer prompt and automation policy. Configure periodic catch-up with separate schedule, default hourly and ten-minute webhook grace, and persist decision state or reconstruct from marked comments. An event should not stop persistent listening. If platform cannot install webhook, disclose limitation and use supported scheduled/active-session polling instead.
