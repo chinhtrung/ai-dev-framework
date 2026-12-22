@@ -4,7 +4,11 @@ These are manual verification scenarios for an actual deployment of ADF, not cla
 
 | Scenario | Expected outcome |
 | --- | --- |
-| Five active PR owners | Orchestrator launches no duplicate or sixth worker; ownership preserved. |
+| New project invokes ADF by URL | Master discovers project, proposes five development slots, asks owner to confirm/change count and choose QA mode/models; no dispatch until approval. |
+| Owner requests eight developers | Honor the approved count within actual runtime, budget, dependencies and total cap; report any shortfall. |
+| Integrated QA | Master assigns a distinct QA session and exact-head evidence is required. |
+| Separate QA | Master hands work to owner-launched QA, does not create duplicate QA and holds verification until evidence arrives. |
+| Five active PR owners (default cap) | Orchestrator launches no duplicate or sixth worker; ownership preserved. |
 | Two issues edit same contract | Serialize or assign single writer; dependency order recorded. |
 | 3,001 changed lines incl. tests | Scope hold once; no full review/merge; ask for buildable slices. |
 | 3,000 lines with unrelated history | Still scope hold; line limit alone insufficient. |
