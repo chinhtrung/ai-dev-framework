@@ -28,12 +28,12 @@ queue:
   launch_method: null # actual verified provider action/automation; null = no launch
   launch_enabled: false # requires real capability, owner permission and budget
 team:
-  max_implementation_workers: 5 # owner may approve any supported positive count
+  max_implementation_workers: 10 # owner may approve any supported positive count
   qa_mode: "integrated" # integrated | separate (owner-launched QA)
   max_total_agents: null  # optional cap including coordinator/QA/reviewer
-  implementation_model_routing: "difficulty" # difficulty | role (legacy)
+  implementation_model_routing: "difficulty" # required for new adoptions and approved upgrades
   # Owner-approved model mapping; null means HOLD in difficulty mode.
-  # Example Cursor profile: D1/D2 Composer 2.5 Fast; D3 Grok 4.6 High;
+  # Default proposed Cursor mapping: D1/D2 Composer 2.5 Fast; D3 Grok 4.6 High;
   # D4 Grok 4.7 High. Verify exact provider model IDs before launch.
   difficulty_models:
     D1: { provider: null, model: null }
@@ -51,7 +51,7 @@ team:
     qa: { provider: null, model: null }
     reviewer: { provider: null, model: null }
     pr_maintenance: { provider: null, model: null }
-  # Worker slot overrides (optional), e.g.:
+  # Legacy worker slot overrides (not a substitute for mandatory difficulty routing), e.g.:
   # worker_model_overrides:
   #   worker-2: { provider: "OWNER_APPROVED_PROVIDER", model: "OWNER_APPROVED_MODEL" }
   worker_model_overrides: {}

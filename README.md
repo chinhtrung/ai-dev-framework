@@ -12,7 +12,7 @@
 
 Bring your idea and your existing AI coding agent. MonkeyRex supplies the reusable operating rules, onboarding, multi-agent coordination, QA and independent review — for games, web apps or other software projects. No framework-specific SDK, installer or manual rule copying is required.
 
-The monkey represents **you, the project owner**. The dinosaurs represent your AI agents: you set the direction, the orchestrator coordinates the team, and the agents build, test and review under your authority. Add more dinosaurs when your project needs more capacity — five development agents by default, with QA and independent review alongside them.
+The monkey represents **you, the project owner**. The dinosaurs represent your AI agents: you set the direction, the orchestrator coordinates the team, and the agents build, test and review under your authority. Add more dinosaurs when your project needs more capacity — up to ten development agents by default, with QA and independent review alongside them.
 
 ## 🪶 Lightweight by design
 
@@ -41,9 +41,9 @@ The agent reads MonkeyRex, discovers your project, pins the framework revision, 
 
 **Expected first reply from the agent:**
 
-> MonkeyRex is ready to configure. Default: 5 development agents, plus the coordinator and QA/review roles. Would you like to keep 5 or use a different number? Do you prefer integrated QA or a separate test agent? Which active milestone, model routing and cost limits should we use? I can recommend defaults based on the available runtime.
+> MonkeyRex is ready to configure. Default: up to 10 development agents, plus the coordinator and QA/review roles. Would you like to keep 10 or use a different number? Do you prefer integrated QA or a separate test agent? Which active milestone, model routing and cost limits should we use? I can recommend defaults based on the available runtime.
 
-You can reply: `Keep 5, use integrated QA, use the available default models.` Or: `Use 8 developers, Composer 2.5 for implementation, and a separate QA agent.` The agent checks availability and summarizes the actual team and any required permissions before dispatch.
+You can reply: `Keep 10, use integrated QA, use the proposed difficulty model mapping.` Or: `Use 8 developers, map all difficulty levels to Composer 2.5 Fast if available, and use a separate QA agent.` The agent checks availability and summarizes the actual team and any required permissions before dispatch.
 
 ### Separate Master and Worker (two prompts)
 
@@ -92,7 +92,7 @@ and CI, and enforce all merge gates. Stay within approved permissions.
 flowchart TD
     Owner["💡 Project owner: idea + approval"] --> Master["🧭 Master agent: plan + assign"]
     Master --> Queue["GitHub: milestone, issues, priority and difficulty"]
-    Queue --> Workers["💻 Development agents: 5 by default · adjustable"]
+    Queue --> Workers["💻 Development agents: up to 10 by default · adjustable"]
     Workers --> QA["🧪 QA: integrated or separate"]
     QA --> Review["🔍 Independent reviewer"]
     Review -->|Fixes needed| Master
@@ -121,19 +121,19 @@ The defaults are proposed, not limits imposed on the owner. Existing `.adf/` pat
 
 | Setting | Default / options |
 | --- | --- |
-| Development agents | **5** concurrent workers; increase or decrease to any supported, approved positive count |
+| Development agents | **10** maximum concurrent workers; increase or decrease to any supported, approved positive count |
 | Total active agents | Optional cap across all roles; coordinator, QA and reviewer count toward it |
 | QA integration | Integrated (default) or separate |
-| Models/providers | Difficulty-based implementation mapping (recommended); per-role or legacy per-worker options |
+| Models/providers | Difficulty-based implementation mapping (required on new adoption); owner-approved per-role models for QA/review |
 | Work queue | Owner-approved active milestone(s), or explicitly unscoped |
 | PR prefix | `[Agent]` (customizable, e.g. `[Cursor]`) |
 | CI and merge | Included/free quota only; fallback and automated merge off unless explicitly approved |
 
-Five means five implementation slots, not five total processes. With a dedicated coordinator, QA and reviewer simultaneously active, the proposed team can use eight sessions. A total cap of five instead requires scheduling or fewer simultaneous developers. The runtime must actually support requested agents, isolation and models; never claim a launch that did not happen or silently substitute a requested model.
+Ten means ten maximum implementation slots across the repository, not ten agents that must be running or ten total processes. With a dedicated coordinator, QA and reviewer simultaneously active, the proposed team can use up to thirteen sessions. A total cap of ten instead requires scheduling or fewer simultaneous developers. The runtime must actually support requested agents, isolation and models; never claim a launch that did not happen or silently substitute a requested model.
 
 ## Work priority and model selection
 
-Priority and difficulty are independent: P0 Critical → P1 High → P2 Medium → P3 Low; D1 Easy → D2 Medium → D3 Hard → D4 Expert. A critical one-line fix need not use an expert model. For example, an owner-approved Cursor profile can map D1/D2 to Composer 2.5 Fast, D3 to Grok 4.6 High and D4 to Grok 4.7 High, with up to ten implementation agents if supported and budget-approved. These names are examples of owner preferences, not guaranteed launch IDs or availability. All models, caps and costs remain configurable and explicitly approved.
+Both classifications are mandatory for every implementation issue, and independent: P0 Critical → P1 High → P2 Medium → P3 Low; D1 Easy → D2 Medium → D3 Hard → D4 Expert. A critical one-line fix need not use an expert model. The default proposed Cursor mapping is D1/D2 → Composer 2.5 Fast, D3 → Grok 4.6 High, D4 → Grok 4.7 High. The Master must confirm availability, exact launch IDs, owner approval and cost limits before dispatch. Other providers use an approved mapping for the same four difficulty levels. All models, caps and costs remain configurable and explicitly approved.
 
 The Master picks the highest-priority independently READY issue, considering prerequisites, overlapping paths and existing PR ownership; never duplicate a writer or retry an ambiguous launch. See [dispatch policy](rules/dispatch.md).
 

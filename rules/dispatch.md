@@ -2,7 +2,7 @@
 
 ## Priority and difficulty
 
-Priority measures urgency and impact, not effort. Use P0 (critical), P1 (high), P2 (medium), P3 (low) per [issue management](issue-management.md). For feature work, use the owner's delivery goals and actual impact, not a fictitious defect severity.
+Every new implementation issue must declare both Priority (P0–P3) and Difficulty (D1–D4), with a short rationale and suggested model. Priority measures urgency and impact, not effort. Use P0 (critical), P1 (high), P2 (medium), P3 (low) per [issue management](issue-management.md). For feature work, use the owner's delivery goals and actual impact, not a fictitious defect severity.
 
 | Difficulty | Classification | Reasoning tier |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Priority measures urgency and impact, not effort. Use P0 (critical), P1 (high), 
 
 A P0 may be D1; a P3 may be D4. Choose the lowest suitable difficulty; split larger work into independently testable and mergeable slices within the 3,000-line limit. Classify via the actual issue and required tests, not number of lines alone. Do not escalate model, priority or spend on a failed attempt.
 
-Model mappings are owner-approved and project configurable. Optional Cursor example profile (display names selected by an owner, not guaranteed provider IDs or availability):
+Model mappings are owner-approved and project configurable. Default proposed Cursor profile (display names only, not guaranteed provider IDs or availability; must be owner-approved before launch):
 
 | Difficulty | Suggested model |
 | --- | --- |
@@ -21,7 +21,7 @@ Model mappings are owner-approved and project configurable. Optional Cursor exam
 | D3 | Grok 4.6 High |
 | D4 | Grok 4.7 High |
 
-For difficulty routing, require the assignment's approved mapping, verified exact model identity and available launch capability. A slot override cannot bypass the mapping; reconcile conflicting preferences with the owner. No substitution, Auto, model ID guessing or automatic tier escalation. Role defaults still apply to QA/review and projects explicitly using role-based routing. See [parallel agent policy](parallel-agents.md).
+For new adoptions and approved upgrades, difficulty routing is mandatory. Require the assignment's approved mapping, verified exact model identity and available launch capability. A slot override cannot bypass the mapping; reconcile conflicting preferences with the owner. No substitution, Auto, model ID guessing or automatic tier escalation. Role defaults still apply to QA/review. Owners may map all four difficulty levels to the same model, but must still classify issues independently. Existing pinned integrations retain previously approved settings until upgraded. See [parallel agent policy](parallel-agents.md).
 
 ## Queue and milestones
 
@@ -36,7 +36,7 @@ GitHub issues, PRs and milestones are the shared record, not execution engines. 
 
 - The Master owns one durable ledger per repository and is the single writer for dispatch decisions. Separate reviewer webhooks may review/merge if authorized but never launch. Serialize dispatch runs or use a verified atomic claim/lease; if neither is possible, hold dispatch. Do not dispatch from a worker, issue comment or PR reviewer.
 - Record a unique reservation before launch: repository, issue, milestone, priority/difficulty, model, run/idempotency key, branch, base SHA, expected ownership paths, state, last activity, actual provider agent/run ID when confirmed. States can include reserved, queued, running, waiting-review/test/merge, blocked, launch-unknown and released. Labels, assignees and comments alone cannot prove a launch. Reconcile with the authorized provider's actual run inventory and linked PRs.
-- Apply one repository-wide implementation cap (default five, configurable, e.g. ten) across active/queued agent sessions including any externally started workers, plus unresolved launch reservations and existing PR ownership. Count each known assignment once where identities match; count separately when distinct or uncertain. Do not free a waiting-review/test/merge reservation just because a worker is idle. Apply any separately approved all-role cap too. If reliable inventory, reservations or cost limits are unavailable, block additional launch. Release only after verified completion/closed disposition or explicit safe handoff with former writer stopped.
+- Apply one repository-wide implementation cap (default ten, configurable by owner) across active/queued agent sessions including any externally started workers, plus unresolved launch reservations and existing PR ownership. Count each known assignment once where identities match; count separately when distinct or uncertain. Do not free a waiting-review/test/merge reservation just because a worker is idle. Apply any separately approved all-role cap too. If reliable inventory, reservations or cost limits are unavailable, block additional launch. Release only after verified completion/closed disposition or explicit safe handoff with former writer stopped.
 - Immediately before a launch, verify issue, dependencies, milestone, linked PRs, overlapping writers, current capacity, claim ownership, approved provider/model, current base and permissions. Use a supported provider launch action or supported automation trigger only if actual delivery, authorization, exact model routing and run identity can be verified; use an idempotency key where supported. If response is ambiguous, retain launch-unknown, query the actual inventory and never blindly retry. A marker-bearing comment is not itself proof of launch.
 - Persist the real agent/run identity and successful claim. Never create credentials, change billing or settings, or launch paid work beyond owner approval. If no supported launch mechanism is confirmed, report the missing capability, maintain a proposed queue, and let the owner hand off manually if desired. A prompt or GitHub milestone cannot install a webhook by itself.
 

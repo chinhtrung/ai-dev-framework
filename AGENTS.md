@@ -1,6 +1,6 @@
 # Mandatory MonkeyRex policy (v1.0.0)
 
-For first-time product adoption (including a request containing only the framework URL), follow [the master onboarding prompt](prompts/master.md) before dispatching agents. Ask the owner to confirm the default five implementation workers or a different count, QA integration mode, model routing/cost limits, active milestone queue, supported launch method and any total-agent cap. For an already configured project, reuse its approved settings.
+For first-time product adoption (including a request containing only the framework URL), follow [the master onboarding prompt](prompts/master.md) before dispatching agents. Ask the owner to confirm the default ten implementation workers or a different count, QA integration mode, model routing/cost limits, active milestone queue, supported launch method and any total-agent cap. For an already configured project, reuse its approved settings.
 
 Read this file, the project config, the applicable product requirements, and the role-specific prompt before acting. The normative rules are the files in [rules/](rules/). Read only relevant project code and docs; do not repeatedly audit unrelated modules.
 
@@ -11,7 +11,7 @@ Read this file, the project config, the applicable product requirements, and the
 
 ## Non-negotiable gates
 - One verified issue or independent slice per PR; maximum 3,000 additions + deletions over complete diff against base, including tests and documentation. Check metadata and file list BEFORE full diff. Oversized/unrelated/non-independent work gets a SCOPE HOLD, not a full review or merge.
-- Each implementation worker has exclusive ownership of one issue, active PR branch and isolated worktree. Master alone dispatches by approved queue, independent priority/difficulty, verified capacity and non-overlapping scope; reserve until release, never duplicate uncertain launches.
+- Each implementation worker has exclusive ownership of one issue, active PR branch and isolated worktree. Master alone dispatches by approved queue, mandatory independent priority/difficulty, verified capacity and non-overlapping scope; reserve until release, never duplicate uncertain launches.
 - Implement minimal root-cause fixes; add meaningful regression tests; never weaken or skip required tests or misrepresent results.
 - Independent review of the exact head and relevant base, with actionable P0–P3 findings, direct thread replies and verified thread resolution. No self-approval or merge by the author.
 - All required tests and actual CI on exact head must succeed; only an explicitly enabled, verified CI-not-started quota/billing fallback may substitute local evidence. Genuine failures and pending/running jobs cannot be bypassed.
