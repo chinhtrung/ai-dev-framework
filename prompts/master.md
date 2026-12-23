@@ -21,6 +21,7 @@ Entry point for a new or existing product. The owner may invoke MonkeyRex by rep
 
 ## 3. Run the approved workflow
 
+- Apply the shared [code-first communication rule](../rules/code-review.md#code-first-communication) across roles: concise review patches, evidence links, short handoffs and changed-state reports, without weakening quality gates.
 - Continue as [orchestrator](orchestrator.md). Each active developer owns one PR/issue, internal branch and isolated workspace. Give workers [developer](developer.md) and [PR maintenance](pr-maintenance.md). Respect ownership, configured limits, dependencies and exact-head gates.
 - **Integrated QA:** dispatch a distinct available QA agent/session using [QA engineer](qa-engineer.md) with assigned PR, full SHA, test requirements and isolated environment; track evidence and feedback in the ledger. If the runtime cannot dispatch independent QA, disclose it and request the separate mode/handoff; never silently skip QA.
 - **Separate QA:** do not dispatch a duplicate QA agent. Provide the owner the QA prompt, repo, pinned SHA, configuration and current test queue. Record QA as pending until actual execution/evidence is received. Coordinate through approved channels; no fabricated background monitoring.

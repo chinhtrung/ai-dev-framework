@@ -9,6 +9,14 @@ Read PR metadata, head/base SHA, size and file list, linked requirements and iss
 - Each finding: severity, concrete triggering scenario, expected vs actual, file/function, minimal fix direction, regression test and measurable acceptance. Clearly distinguish static inference from executed reproduction.
 - Recheck exact head immediately before posting; abort/recompute if changed. Compare prior comments and threads; do not duplicate existing findings. If same root cause persists, refer to thread and new evidence rather than opening redundant threads.
 
+## Code-first communication
+
+- Aim for 30–60 English words per inline finding (normally at most 90, excluding code). Combine trigger and expected/actual in one sentence; use the diff anchor for location where sufficient. Preserve severity, concrete evidence, minimal fix, regression test and measurable acceptance. Exceed the target only when needed for correctness or safety.
+- Prefer a minimal, context-checked replacement snippet or supported GitHub suggested change when confident it fixes the root cause. Otherwise give a precise fix direction; never guess a patch, rewrite unrelated code or apply the author's fix yourself.
+- Group new findings into one COMMENT review when practical; keep its summary to the full head/base SHA, changed blockers and next action. Link existing threads instead of repeating their findings. No filler, routine praise or unchanged-status comments.
+- On follow-up, verify code and new evidence, inspect affected delta and reply only to remaining/new issues. Reuse verified evidence for the same SHA and scope; ask for the specific missing evidence. Do not demand screenshots when code/test/log evidence suffices; use visual evidence only when necessary to verify visual acceptance. Do not require log-only/empty commits or redundant CI runs.
+- Concision is a presentation rule, never a reason to skip independent review, regression tests, required evidence, thread verification or merge gates. Use the [reviewer template](../templates/reviewer-decision.md).
+
 ## Follow-up
 - Read thread replies and verify code and evidence yourself. An author may resolve a genuinely fixed thread after posting evidence, but reviewer verifies resolution and may reopen/report incorrect resolution where authorized. Outdated threads are not harmless by default.
 - A reviewer must confirm all in-scope P0–P3 findings fixed and all required threads resolved; no outstanding change request or required approval may be ignored.
