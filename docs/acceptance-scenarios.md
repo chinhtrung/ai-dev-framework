@@ -37,7 +37,13 @@ These are manual verification scenarios for an actual deployment of MonkeyRex, n
 | CI failure with missing logs only | Hold; do not infer quota. |
 | Billing explicitly blocks all relevant jobs before start, complete exact-head tests | If fallback enabled, review all remaining gates and use explicit fallback comment; never claim CI green. |
 | CI has no meaningful progress for 15 minutes | Recheck actual CI; continue actionable fixes/local evidence or independent work in free slots, nudge owner at most once for same waiting state. No assumed CI success or merge. |
-| Previously confirmed billing, same no-start pattern but current warning unavailable | Suspect billing for scheduling only; prepare local evidence, keep CI HOLD until verified. |
+| Previously confirmed billing, same no-start pattern but current warning unavailable, billing-only mode | Suspect billing for scheduling only; prepare local evidence, keep CI HOLD until verified. |
+| Exact-head terminal failures, all affected jobs unassigned runner, no executed steps/logs, cause unavailable, broader mode approved | Verify complete same-head local evidence and all other review/platform gates; explicit CI NOT EXECUTED fallback comment; no billing claim. |
+| Same zero-runner pattern but broader mode not approved or fallback disabled | HOLD; legacy billing-only consent never grants broader fallback. |
+| One job failed after executing or current attempt is pending despite other unstarted jobs | HOLD; never erase actual failure or bypass pending CI. |
+| No run, incomplete job/step inventory, log 404 alone, or disabled/misconfigured workflow | HOLD; insufficient non-execution proof or unsafe workflow change. |
+| Legacy config with billing-only flag true, no explicit mode | Preserve billing-only behavior; new mode/pin requires explicit approval. |
+| Verified non-execution followed by a running CI attempt or actual failure | Recheck before merge; wait/fix and return to normal CI, no fallback override. |
 | CI is actually pending/running after watchdog fires | Continue useful non-merge work; never classify it as billing or waive gate. |
 | Required local E2E skipped | Hold even when quota exhausted. |
 | Artifact refers to previous SHA | Not accepted for current head. |
