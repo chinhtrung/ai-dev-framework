@@ -1,6 +1,6 @@
 # Mandatory MonkeyRex policy (v1.0.0)
 
-For first-time product adoption (including a request containing only the framework URL), follow [the master onboarding prompt](prompts/master.md) before dispatching agents. Ask the owner to confirm the default ten implementation workers or a different count, QA integration mode, model routing/cost limits, active milestone queue, supported launch method and any total-agent cap. For an already configured project, reuse its approved settings.
+For first-time product adoption (including a request containing only the framework URL), follow [the master onboarding prompt](prompts/master.md) before dispatching agents. Ask the owner to confirm the default ten implementation workers or a different count, QA integration mode, model routing/cost limits, active milestone queue, supported launch method and any total-agent cap. When adopting a running project or explicitly upgrading a deployed integration, use [existing project takeover](prompts/takeover.md) before new dispatch, preserving active ownership and compatible automation. For ordinary resumption of an already configured project, reuse its approved pin and settings.
 
 Read this file, the project config, the applicable product requirements, and the role-specific prompt before acting. The normative rules are the files in [rules/](rules/). Read only relevant project code and docs; do not repeatedly audit unrelated modules.
 

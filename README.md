@@ -26,7 +26,11 @@ Designed to reduce unnecessary token use and coordination overhead without weake
 
 ## 🔌 Plug in the workflow
 
-Open your project in Cursor, Codex or another agent that can read GitHub. Describe your idea and paste this single instruction into your agent:
+Open your project in Cursor, Codex or another agent that can read GitHub. Choose the entry point that matches your starting state. Both converge on the **same Master workflow and rules**; only initial discovery and reconciliation differ.
+
+### Start fresh
+
+Describe your idea and paste this instruction into your agent:
 
 ```text
 Integrate MonkeyRex (https://github.com/chinhtrung/monkeyrex)
@@ -44,6 +48,23 @@ The agent reads MonkeyRex, discovers your project, pins the framework revision, 
 > MonkeyRex is ready to configure. Default: up to 10 development agents, plus the coordinator and QA/review roles. Would you like to keep 10 or use a different number? Do you prefer integrated QA or a separate test agent? Which active milestone, model routing and cost limits should we use? I can recommend defaults based on the available runtime.
 
 You can reply: `Keep 10, use integrated QA, use the proposed difficulty model mapping.` Or: `Use 8 developers, map all difficulty levels to Composer 2.5 Fast if available, and use a separate QA agent.` The agent checks availability and summarizes the actual team and any required permissions before dispatch.
+
+### Take over an existing project
+
+Already have code, issues, open PRs, or running agents? Paste this into the existing coordinator:
+
+```text
+Integrate MonkeyRex (https://github.com/chinhtrung/monkeyrex)
+into this existing project. Read its README, prompts/master.md and
+prompts/takeover.md. Reconcile the actual codebase, docs, issue/PR queue,
+current agents, ownership, CI, tests and existing automations first.
+Preserve work in progress and approved settings; do not restart, duplicate,
+overwrite or launch anything new during discovery. Present a safe adoption
+plan and ask only for missing approvals. After approval, continue the
+same Master workflow, priority/difficulty routing and review/test/merge gates.
+```
+
+The agent proposes a takeover snapshot, retains current PR owners and reservations, and reuses existing QA/review coordination. New dispatch waits for verified ownership, capacity, approved policy and a safe cutover. Unknown state is a hold, not permission to start over. See the [takeover prompt](prompts/takeover.md).
 
 ### Separate Master and Worker (two prompts)
 
@@ -154,7 +175,7 @@ Contributions are welcome through pull requests. For this framework repository o
 
 ## 📚 Reference
 
-- [Master onboarding prompt](prompts/master.md) · [Detailed setup](docs/bootstrap.md) · [Project config](templates/project-config.yaml)
+- [Master onboarding prompt](prompts/master.md) · [Existing project takeover](prompts/takeover.md) · [Detailed setup](docs/bootstrap.md) · [Project config](templates/project-config.yaml)
 - [Mandatory agent rules](AGENTS.md) · [All role prompts](prompts/) · [Core policies](rules/)
 - [Templates](templates/) · [Acceptance scenarios](docs/acceptance-scenarios.md)
 
