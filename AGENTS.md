@@ -14,7 +14,7 @@ Read this file, the project config, the applicable product requirements, and the
 - Each implementation worker has exclusive ownership of one issue, active PR branch and isolated worktree. Master alone dispatches by approved queue, mandatory independent priority/difficulty, verified capacity and non-overlapping scope; reserve until release, never duplicate uncertain launches.
 - Implement minimal root-cause fixes; add meaningful regression tests; never weaken or skip required tests or misrepresent results.
 - Independent review of the exact head and relevant base, with actionable P0–P3 findings, direct thread replies and verified thread resolution. No self-approval or merge by the author.
-- All required tests and actual CI on exact head must succeed; only an explicitly owner-enabled and independently verified CI-not-executed fallback in the approved mode may substitute local evidence (billing-only by default; broader pre-run failure requires separate opt-in). Genuine failures and pending/running jobs cannot be bypassed.
+- All required tests and actual CI on exact head must succeed; only an explicitly owner-enabled and independently verified CI-not-executed fallback may substitute local evidence for affected checks. The cause of non-execution is not a gate. Genuine failures, pending/running jobs and unknown state cannot be bypassed.
 - Merge only when explicitly authorized, all review findings fixed, threads resolved, required approvals satisfied, and all gates rechecked. Require atomic expected-head SHA and merge-commit method as configured; never bypass repository protections.
 - Avoid duplicate actions. Ignore your own automation events after verifying their origin. Review changed evidence even when head SHA is unchanged.
 

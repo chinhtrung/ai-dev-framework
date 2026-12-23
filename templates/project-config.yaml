@@ -89,9 +89,9 @@ ci:
   allow_paid_runners: false
   allow_paid_overages: false
   local_fallback_enabled: false
-  # Billing-only default for enabled fallback. Broader verified non-execution
-  # must be separately owner-approved; do not infer from existing enablement.
-  local_fallback_mode: "billing_not_started" # billing_not_started | verified_ci_not_executed
+  # Proposed cause-neutral mode; enabling requires explicit owner approval.
+  # Existing pinned integrations must approve any expansion of prior consent.
+  local_fallback_mode: "verified_ci_not_executed"
 authority:
   repository_allowlist: [] # owner must grant named repository before any write
   authorized_reviewer_identity: null
