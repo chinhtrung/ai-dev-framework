@@ -4,11 +4,14 @@ These are manual verification scenarios for an actual deployment of MonkeyRex, n
 
 | Scenario | Expected outcome |
 | --- | --- |
-| New project invokes MonkeyRex by URL | Master discovers project, proposes five development slots, asks owner to confirm/change count and choose QA mode/models; no dispatch until approval. |
+| New project invokes MonkeyRex by URL | Master discovers project, proposes up to ten development slots, asks owner to confirm/change count and choose QA mode/models; no dispatch until approval. |
 | Owner requests eight developers | Honor the approved count within actual runtime, budget, dependencies and total cap; report any shortfall. |
 | Integrated QA | Master assigns a distinct QA session and exact-head evidence is required. |
 | Separate QA | Master hands work to owner-launched QA, does not create duplicate QA and holds verification until evidence arrives. |
-| Five active PR owners (default cap) | Orchestrator launches no duplicate or sixth worker; ownership preserved. |
+| Ten active PR owners (default cap) | Orchestrator launches no duplicate or eleventh worker; ownership preserved. |
+| New adoption with no provider/model mapping approved | Classify every issue by P0–P3 and D1–D4, propose models by difficulty, hold launch until mapping/cost/cap approved. |
+| Cursor selected | Propose Composer 2.5 Fast for D1/D2, Grok 4.6 High for D3 and Grok 4.7 High for D4; verify real model identity and approval before launch. |
+| Owner wants one model for all difficulties | Use explicitly approved mapping of all four levels to that model; priority and difficulty labels remain mandatory. |
 | P0 D1 and P3 D4, both READY | P0 first; use D1 model regardless of urgency. |
 | P0 blocked on dependency and independent P1 READY | P1 may run; never bypass P0 dependency. |
 | Same priority, one unblocks more issues | More direct unresolved dependents first, then oldest, then lowest issue number. |
