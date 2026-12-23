@@ -42,6 +42,6 @@ Keep the review summary to SHA, remaining blockers, evidence links and next acti
 - Exact-head CI and required acceptance evidence links:
 - Merge authority confirmed:
 
-For verified owner-enabled quota fallback, replace heading with `[ADF Reviewer] APPROVED FOR MERGE — LOCAL TEST FALLBACK (CI QUOTA/BILLING BLOCKED)` and list exact-head local test evidence, actual unavailable runs and direct current billing-block confirmation; explicitly state CI is not green.
+If any applicable check qualifies for verified owner-enabled local fallback, replace heading with `[ADF Reviewer] APPROVED FOR MERGE — LOCAL TEST FALLBACK (CI NOT EXECUTED)` and list each affected check/run/job, direct non-execution evidence, and complete exact-head local test evidence. Record a cause only if verified; explicitly state CI is not green.
 
 Re-read all gates and use atomic expected-head merge, as defined in rules. Do not submit GitHub APPROVE as author.

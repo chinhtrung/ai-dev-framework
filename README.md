@@ -127,7 +127,7 @@ The defaults are proposed, not limits imposed on the owner. Existing `.adf/` pat
 | Models/providers | Difficulty-based implementation mapping (required on new adoption); owner-approved per-role models for QA/review |
 | Work queue | Owner-approved active milestone(s), or explicitly unscoped |
 | PR prefix | `[Agent]` (customizable, e.g. `[Cursor]`) |
-| CI and merge | Included/free quota only; fallback and automated merge off unless explicitly approved; broader verified CI non-execution requires separate owner opt-in |
+| CI and merge | Included/free quota only; fallback and automated merge off unless explicitly approved; owner-approved fallback is based on verified CI non-execution, not its cause |
 
 Ten means ten maximum implementation slots across the repository, not ten agents that must be running or ten total processes. With a dedicated coordinator, QA and reviewer simultaneously active, the proposed team can use up to thirteen sessions. A total cap of ten instead requires scheduling or fewer simultaneous developers. The runtime must actually support requested agents, isolation and models; never claim a launch that did not happen or silently substitute a requested model.
 
