@@ -6,7 +6,7 @@ Automated merge is opt-in per named repository and authorized reviewer identity;
 - PR open, not draft, correct prefix, configured repository, internal head branch and correct target base.
 - Actual current full head SHA and base SHA known, scope compliant, full diff independently reviewed by authorized reviewer (or complete reviewed baseline + verified delta).
 - All actionable in-scope P0–P3 findings fixed, all required threads resolved and verified, no active changes requested or required approval missing. Required reviews, branch protections, mergeability/conflict checks, and all platform requirements satisfied.
-- All necessary tests passed for that exact head; all applicable CI success OR expressly enabled and independently verified quota fallback as in [testing](testing-and-ci.md). Neither stale CI nor local test claims qualify.
+- All necessary tests passed for that exact head; all applicable CI success OR expressly enabled and independently verified CI-not-executed fallback in the owner-approved mode as in [testing](testing-and-ci.md). Neither stale CI nor local test claims qualify.
 - No unmerged dependency, unresolved scope hold, stale base affecting acceptance, policy ambiguity or missing data.
 
 ## Transaction
