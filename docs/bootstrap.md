@@ -5,6 +5,10 @@ MonkeyRex is text policy. Its files do not run or authorize agents on their own.
 ## First-time copy-paste onboarding
 Start with the short [Quick start prompt in the README](../README.md#-plug-in-the-workflow) and follow [prompts/master.md](../prompts/master.md). The coding agent prepares the integration in the product repository, identifies missing inputs, and presents the plan before the owner grants external write/merge/automation authority. Keep the framework repo read-only during adoption.
 
+## Existing project adoption
+
+For a live project, start with the [takeover prompt](../prompts/takeover.md) before preparing integration. Preserve the existing code, durable ownership ledger, worktrees, PR owners, approved settings and compatible QA/review automation. Reconcile actual runtime state and agree on a safe single-dispatcher cutover; do not launch duplicates or silently migrate an existing pin. After approval use the same setup and delivery gates below as a fresh project.
+
 ## Owner setup
 1. Choose an immutable MonkeyRex revision (resolve the GitHub commit to full SHA). Make the framework readable to each authorized agent, or copy the reviewed files into your project; do not embed tokens in prompts/repository.
 2. Install `AGENTS.md`, `rules/`, `prompts/`, applicable profiles and templates into `.adf/framework/` in the product repository, or use an equivalent read-only checkout. If using Git, clone the framework into a separate directory with normal authorized credentials and checkout the pinned commit. Do not copy its Git metadata. Record the SHA and confirm file contents match it. Keep the product root AGENTS.md pointing to that approved revision.
@@ -34,7 +38,7 @@ independent review gates. Do not authorize yourselves to merge or spend.
 Integrated (default): master dispatches a distinct QA agent/session with [qa-engineer.md](../prompts/qa-engineer.md) and the exact-head queue if supported and authorized. Separate: owner starts QA independently with the same prompt and pinned config; orchestrator hands off tasks, waits for evidence and does not launch duplicate QA. Required tests and independent review gates are identical in both modes. A missing runtime capability is a blocker to the affected gate, not permission to skip it.
 
 ## Configure review and catch-up
-Create a separate independent reviewer with actual read authority and, only if granted, issue/comment/merge permissions. Configure supported PR/review/check event listeners with repository filter and deduplication. Use the reviewer prompt and automation policy. Configure periodic catch-up with separate schedule, default hourly and ten-minute webhook grace, and persist decision state or reconstruct from marked comments. An event should not stop persistent listening. If platform cannot install webhook, disclose limitation and use supported scheduled/active-session polling instead.
+Reuse an existing compatible independent reviewer where verified; otherwise create a separate independent reviewer with actual read authority and, only if granted, issue/comment/merge permissions. Reuse compatible existing listeners; configure missing supported PR/review/check event listeners with repository filter and deduplication only when authorized. Use the reviewer prompt and automation policy. Configure periodic catch-up with separate schedule, default hourly and ten-minute webhook grace, and persist decision state or reconstruct from marked comments. An event should not stop persistent listening. If platform cannot install webhook, disclose limitation and use supported scheduled/active-session polling instead.
 
 Do not reuse an existing product's automation for another product by expanding its repo scope. Each product needs explicit authorization and separate configuration. Prefer least privilege. If independent actor identity cannot be represented safely, hold rather than self-approve.
 

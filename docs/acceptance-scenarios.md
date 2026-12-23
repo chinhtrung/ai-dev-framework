@@ -5,6 +5,15 @@ These are manual verification scenarios for an actual deployment of MonkeyRex, n
 | Scenario | Expected outcome |
 | --- | --- |
 | New project invokes MonkeyRex by URL | Master discovers project, proposes up to ten development slots, asks owner to confirm/change count and choose QA mode/models; no dispatch until approval. |
+| Existing project with code but no MonkeyRex config | Read-only discovery first; reuse product docs/tests, propose a config-only integration and the shared Master workflow; no launch before approval. |
+| Takeover: open/draft PRs, dirty worktree and worker waiting review | Preserve each original PR, branch, uncommitted changes and reservation; no reset, recreation or duplicate writer. |
+| Takeover: eight verified active workers, one waiting merge, one launch-unknown | No additional worker at cap ten; reconcile unknown run without retry; existing owners retain work. |
+| Takeover: an existing dispatcher and independent reviewer/listeners | Reuse verified compatible roles and listeners; no duplicate setup. Transfer only after verified handoff and refreshed inventory; unknown transfer blocks new dispatch. |
+| Existing pin with no migration request | Resume current approved revision and settings; no re-onboarding, repeated approval prompts or silent upgrade. |
+| Takeover: changed head or new claim during approval | Refresh heads, claims, evidence and reservations before activation; keep affected scope on hold until reconciled. |
+| Takeover: unmarked legacy PR or stale success evidence | Preserve history; report-only until explicitly enrolled, and never accept stale SHA evidence or waive common merge gates. |
+| Repeat takeover after adoption | Reconcile changed state only; no duplicate integration PR, issues, agent launch, claims or listeners. |
+| Fresh and takeover paths reach Master | Same issue/PR scope, P/D routing, exclusive ownership, QA, verified CI/fallback, independent review and merge authorization; only initial reconciliation differs. |
 | Owner requests eight developers | Honor the approved count within actual runtime, budget, dependencies and total cap; report any shortfall. |
 | Integrated QA | Master assigns a distinct QA session and exact-head evidence is required. |
 | Separate QA | Master hands work to owner-launched QA, does not create duplicate QA and holds verification until evidence arrives. |
