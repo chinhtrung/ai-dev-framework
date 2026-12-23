@@ -37,13 +37,26 @@ workflow and team for me before starting.
 
 **One prompt → discover → configure → confirm → run.**
 
-The agent reads MonkeyRex, discovers your project, pins the framework revision, and proposes the team and permissions. Once you confirm, it prepares the integration and starts supported agents. No manual copying of individual rules.
+The agent reads MonkeyRex, discovers your project, pins the framework revision, and proposes the queue, team, permissions and cost limits. Once you confirm, it prepares the integration and starts supported agents only if launch and capacity are verified. No manual copying of individual rules.
 
 **Expected first reply from the agent:**
 
-> MonkeyRex is ready to configure. Default: 5 development agents, plus the coordinator and QA/review roles. Would you like to keep 5 or use a different number? Do you prefer integrated QA or a separate test agent? Which models should the roles use? I can recommend defaults based on the available runtime.
+> MonkeyRex is ready to configure. Default: 5 development agents, plus the coordinator and QA/review roles. Would you like to keep 5 or use a different number? Do you prefer integrated QA or a separate test agent? Which active milestone, model routing and cost limits should we use? I can recommend defaults based on the available runtime.
 
 You can reply: `Keep 5, use integrated QA, use the available default models.` Or: `Use 8 developers, Composer 2.5 for implementation, and a separate QA agent.` The agent checks availability and summarizes the actual team and any required permissions before dispatch.
+
+### Separate Master and Worker (two prompts)
+
+Use the onboarding prompt above in your Master (coordinator, e.g. ChatGPT). If you use a separate implementation provider, paste this once in its agent:
+
+```text
+Connect to MonkeyRex (https://github.com/chinhtrung/monkeyrex) for this project.
+Read the owner-approved pinned rules and prompts/worker.md. Accept only the
+Master's verified assignment, work in your own branch, and return test evidence
+for independent review. If no assignment is available, wait and report readiness.
+```
+
+The Master selects work from the approved GitHub milestone queue and uses the actual supported launch mechanism, if available. Owners approve goals, models, capacity and cost; they should not have to wire technical triggers manually. If automatic launch is unsupported or unverified, the Master provides a manual assignment; neither prompt creates an event listener by itself.
 
 ## 🧩 Choose your integration
 
@@ -78,11 +91,13 @@ and CI, and enforce all merge gates. Stay within approved permissions.
 ```mermaid
 flowchart TD
     Owner["💡 Project owner: idea + approval"] --> Master["🧭 Master agent: plan + assign"]
-    Master --> Workers["💻 Development agents: 5 by default · adjustable"]
+    Master --> Queue["GitHub: milestone, issues, priority and difficulty"]
+    Queue --> Workers["💻 Development agents: 5 by default · adjustable"]
     Workers --> QA["🧪 QA: integrated or separate"]
     QA --> Review["🔍 Independent reviewer"]
     Review -->|Fixes needed| Master
     Review -->|Verified + authorized| Main["✅ Main branch"]
+    Main -->|Reconcile next READY issue| Master
     classDef master fill:#2563eb,stroke:#1d4ed8,color:#fff
     classDef qa fill:#0f766e,stroke:#115e59,color:#fff
     classDef reviewer fill:#7c3aed,stroke:#6d28d9,color:#fff
@@ -94,7 +109,7 @@ flowchart TD
 ```
 
 1. 💡 **Owner:** Describe the idea and approve the team, budget and permissions.
-2. 🧭 **Master:** Break the work into independent issues and assign agents, prioritizing existing PRs.
+2. 🧭 **Master:** Break work into independent issues, classify priority and difficulty, and assign READY issues from the approved milestone queue. Prioritize existing PRs.
 3. 💻 **Developers:** One issue, branch and isolated workspace per worker; one logical change per PR.
 4. 🧪 **QA:** Run required regression, build and end-to-end tests on the exact commit.
 5. 🔍 **Reviewer:** Independently verify changes, evidence and CI; send findings back to the owner of the PR.
@@ -109,11 +124,18 @@ The defaults are proposed, not limits imposed on the owner. Existing `.adf/` pat
 | Development agents | **5** concurrent workers; increase or decrease to any supported, approved positive count |
 | Total active agents | Optional cap across all roles; coordinator, QA and reviewer count toward it |
 | QA integration | Integrated (default) or separate |
-| Models/providers | Choose per role or per worker; use runtime defaults if approved |
+| Models/providers | Difficulty-based implementation mapping (recommended); per-role or legacy per-worker options |
+| Work queue | Owner-approved active milestone(s), or explicitly unscoped |
 | PR prefix | `[Agent]` (customizable, e.g. `[Cursor]`) |
 | CI and merge | Included/free quota only; fallback and automated merge off unless explicitly approved |
 
 Five means five implementation slots, not five total processes. With a dedicated coordinator, QA and reviewer simultaneously active, the proposed team can use eight sessions. A total cap of five instead requires scheduling or fewer simultaneous developers. The runtime must actually support requested agents, isolation and models; never claim a launch that did not happen or silently substitute a requested model.
+
+## Work priority and model selection
+
+Priority and difficulty are independent: P0 Critical → P1 High → P2 Medium → P3 Low; D1 Easy → D2 Medium → D3 Hard → D4 Expert. A critical one-line fix need not use an expert model. For example, an owner-approved Cursor profile can map D1/D2 to Composer 2.5 Fast, D3 to Grok 4.6 High and D4 to Grok 4.7 High, with up to ten implementation agents if supported and budget-approved. These names are examples of owner preferences, not guaranteed launch IDs or availability. All models, caps and costs remain configurable and explicitly approved.
+
+The Master picks the highest-priority independently READY issue, considering prerequisites, overlapping paths and existing PR ownership; never duplicate a writer or retry an ambiguous launch. See [dispatch policy](rules/dispatch.md).
 
 ## 🛡️ Built-in safeguards
 

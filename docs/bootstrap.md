@@ -3,7 +3,7 @@
 MonkeyRex is text policy. Its files do not run or authorize agents on their own.
 
 ## First-time copy-paste onboarding
-Start with the short [Quick start prompt in the README](../README.md#-quick-start) and follow [prompts/master.md](../prompts/master.md). The coding agent prepares the integration in the product repository, identifies missing inputs, and presents the plan before the owner grants external write/merge/automation authority. Keep the framework repo read-only during adoption.
+Start with the short [Quick start prompt in the README](../README.md#-plug-in-the-workflow) and follow [prompts/master.md](../prompts/master.md). The coding agent prepares the integration in the product repository, identifies missing inputs, and presents the plan before the owner grants external write/merge/automation authority. Keep the framework repo read-only during adoption.
 
 ## Owner setup
 1. Choose an immutable MonkeyRex revision (resolve the GitHub commit to full SHA). Make the framework readable to each authorized agent, or copy the reviewed files into your project; do not embed tokens in prompts/repository.
@@ -11,6 +11,12 @@ Start with the short [Quick start prompt in the README](../README.md#-quick-star
 3. Copy and complete project-config.yaml and project-AGENTS.md. Set exact named repo, allowed role permissions and actual commands. Commit through the product's approved process. Templates default to disabled external writes and merge. A config file or prompt alone cannot confer GitHub privileges; configure actual least-privilege access and protections separately. Leave unavailable capabilities OFF.
 4. Ask the owner to confirm or change the five proposed implementation slots, any total active-agent cap, integrated vs separate QA mode, per-role provider/model, optional individual worker overrides and cost limits. The count is not capped at five; it is limited by the approved configuration and actual runtime capacity. See [parallel agent policy](../rules/parallel-agents.md#models-and-concurrency). Explicit unavailable models must be held, not silently replaced. Define scope, requirements, branch names, issue/PR marker, reviewer marker, evidence storage and language. Decide whether local fallback is enabled, without increasing billing.
 5. Launch roles through the supported agent provider (Cursor, Codex, other or manual). Feed the pinned rules plus selected prompt and project config. If a provider has no worktree isolation, create separate clones/branches manually or lower concurrency. An existing PR owner retains its slot.
+
+## Master + Worker entry points
+
+For separate providers, paste the Master prompt from the README into the coordinator, then the Worker prompt into the coding agent. Master supplies the actual assignment and prepares supported integration after approval. Worker verifies the pinned policy and assignment before editing. Where the provider has a supported dispatch action/automation, Master may use it only after verifying the model, delivery, real run ID and capacity. Otherwise the Worker prompt is a manual handoff; no always-on behavior is implied. Do not require a custom server or ask nontechnical owners to wire multiple low-level triggers by default.
+
+Agree the active milestone(s) or explicitly use an unscoped queue; configure priority/difficulty routing, repository-wide worker cap (e.g. ten if approved) and cost controls. Existing pinned projects are unchanged until their owner approves an upgrade. Old configs without dispatch fields may continue authorized existing PR maintenance but must confirm queue, model routing (role or difficulty), cost limits and launch capability before new dispatch under this policy.
 
 ## Session starter
 Copy to your chosen orchestrator after filling the placeholders:

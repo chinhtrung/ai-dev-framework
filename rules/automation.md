@@ -7,6 +7,9 @@
 - Persist (or reconstruct from marked comments and review history) processed decision fingerprint: repository/PR, head/base, scope, known findings/thread state, CI run/attempt/conclusion, relevant evidence identity. Delivery ID assists dedup but is not sufficient across different events.
 - Before any comment/issue/decision/merge, re-read PR, relevant issue and discussion to avoid duplicates, and verify head/base. Prefer serialized per-PR processing and a shared lock/lease where supported. If concurrency cannot be made safe, hold risky writes rather than race.
 
+## Dispatch separation
+- Event-driven independent reviewers never launch new implementation agents. Only the configured Master/dispatcher may reserve or launch from the verified queue, including after a reviewer merge event or catch-up. Enforce [dispatch policy](dispatch.md), approved limits and actual provider capability. No dispatch on an untrusted event alone; no assumption that a GitHub comment, label or milestone starts a worker.
+
 ## Catch-up
 - If runtime supports it, schedule periodic reconciliation (default hourly) to enumerate ALL open PRs, with pagination. Compare head SHA, last review, unresolved threads and CI/check status; detect new evidence, missed work and long wait.
 - Give a recently delivered webhook a 10-minute grace window by default; this does not supersede a documented urgent owner intervention. For unchanged findings, do not repeat notifications. Outside-marker PRs are report-only unless a specific metadata exception is authorized.

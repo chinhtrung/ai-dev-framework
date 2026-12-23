@@ -8,7 +8,8 @@
    - **P1**: serious correctness, security or core-flow failure, major regression or acceptance evidence that can falsely pass.
    - **P2**: meaningful scoped defect or usability problem, including recoverable broken behavior.
    - **P3**: lower-impact actionable defect with evidence; not a stylistic preference.
-4. Each issue is one evidenced defect or one justified independent logical change. Use configured naming convention (default `[P#][Agent] Summary`), English technical content and measurable acceptance criteria. See [issue template](../templates/issue.md).
+4. Classify difficulty independently from severity using [dispatch policy](dispatch.md#priority-and-difficulty). Record Difficulty (D1–D4), a one-sentence rationale and the suggested approved model (or an unmapped tier if no model is approved). Do not change severity to obtain a stronger model. Reassess older issues from evidence; change only metadata with authority and a fresh read, never acceptance silently.
+5. Each issue is one evidenced defect or one justified independent logical change. Use configured naming convention (default `[P#][Agent] Summary`), English technical content and measurable acceptance criteria. See [issue template](../templates/issue.md).
 
 ## Scope and dependencies
 - Each issue/slice must reasonably fit a single independent PR at or below 3,000 changed lines. Split larger work by cohesive buildable dependency boundaries; record prerequisite issue/PR links and merge order. Never create speculative backlog or omnibus subsystem audits.
