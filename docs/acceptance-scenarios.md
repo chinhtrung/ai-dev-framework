@@ -9,6 +9,17 @@ These are manual verification scenarios for an actual deployment of MonkeyRex, n
 | Integrated QA | Master assigns a distinct QA session and exact-head evidence is required. |
 | Separate QA | Master hands work to owner-launched QA, does not create duplicate QA and holds verification until evidence arrives. |
 | Five active PR owners (default cap) | Orchestrator launches no duplicate or sixth worker; ownership preserved. |
+| P0 D1 and P3 D4, both READY | P0 first; use D1 model regardless of urgency. |
+| P0 blocked on dependency and independent P1 READY | P1 may run; never bypass P0 dependency. |
+| Same priority, one unblocks more issues | More direct unresolved dependents first, then oldest, then lowest issue number. |
+| Issue belongs to inactive milestone | No launch; existing authorized PR maintenance is not abandoned. |
+| Cap 10 with eight running, one queued, one waiting review | No eleventh assignment; no duplicate worker for waiting PR. |
+| Launch timeout or unknown agent inventory | Reserve uncertain slot, reconcile actual run, no blind retry or new launch without verified capacity. |
+| D3 mapped model unavailable or conflicts with slot preference | HOLD; no Auto or unapproved fallback. |
+| Worker receives a comment without valid Master assignment | No edit or launch; verify authorized claim. |
+| Webhook and periodic dispatcher run together | Reviewer never dispatches; Master serializes reservations and verifies actual launches. |
+| Main advances and conflict overlaps another accepted feature | Worker integrates target in own branch normally, preserves both behaviors, reruns exact-head tests; cross-scope conflict goes to Master. |
+| Provider has no supported auto-launch action | Report limitation; manual Worker handoff only, no fabricated dispatch or persistent monitoring. |
 | Two issues edit same contract | Serialize or assign single writer; dependency order recorded. |
 | 3,001 changed lines incl. tests | Scope hold once; no full review/merge; ask for buildable slices. |
 | 3,000 lines with unrelated history | Still scope hold; line limit alone insufficient. |

@@ -18,4 +18,4 @@ Product rules may strengthen MonkeyRex gates. Material conflicts or proposed wea
 
 ## Start
 
-Read existing issue/PR state and role instructions. Orchestrator owns assignment ledger; one issue/branch/workspace per worker, no duplicate writers. Every change gets independently reviewed and verified tests. No one-time exceptions inherited from other products.
+Read existing issue/PR state and role instructions. Master owns the dispatch queue and durable assignment ledger; classify priority and difficulty independently, use only the approved milestone queue/model/cap, and reserve one issue/branch/workspace per worker. No duplicate writers or unverified launches. Every change gets independently reviewed and verified tests. No one-time exceptions inherited from other products.

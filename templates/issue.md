@@ -1,6 +1,16 @@
 # [P#][Agent] <one evidenced defect or logical change>
 
-**Severity:** P0/P1/P2/P3 and impact
+**Priority / severity:** P0/P1/P2/P3 and impact
+
+**Difficulty:** D1 Easy / D2 Medium / D3 Hard / D4 Expert
+
+**Difficulty reason:** one sentence based on scope, uncertainty and test complexity
+
+**Suggested model:** approved exact display name, or tier if not yet mapped
+
+**Milestone:** approved milestone (or explicitly approved unscoped queue)
+
+**Expected affected paths / ownership:** files, modules, shared contracts
 
 **Scope:** file/function/subsystem and one independent change
 

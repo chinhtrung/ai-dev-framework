@@ -21,10 +21,25 @@ naming:
   reviewer_marker: "ADF Reviewer"  # renders as [ADF Reviewer]
   technical_language: "English"
   owner_update_language: "REQUIRED_LANGUAGE"
+queue:
+  mode: null # approve "milestones" or "unscoped" before new dispatch
+  active_milestone_numbers: [] # required nonempty for milestones mode
+  dispatcher_identity: null # sole approved Master, not reviewer webhooks
+  launch_method: null # actual verified provider action/automation; null = no launch
+  launch_enabled: false # requires real capability, owner permission and budget
 team:
   max_implementation_workers: 5 # owner may approve any supported positive count
   qa_mode: "integrated" # integrated | separate (owner-launched QA)
   max_total_agents: null  # optional cap including coordinator/QA/reviewer
+  implementation_model_routing: "difficulty" # difficulty | role (legacy)
+  # Owner-approved model mapping; null means HOLD in difficulty mode.
+  # Example Cursor profile: D1/D2 Composer 2.5 Fast; D3 Grok 4.6 High;
+  # D4 Grok 4.7 High. Verify exact provider model IDs before launch.
+  difficulty_models:
+    D1: { provider: null, model: null }
+    D2: { provider: null, model: null }
+    D3: { provider: null, model: null }
+    D4: { provider: null, model: null }
   preferred_model: null   # optional legacy/global owner-approved default
   preferred_provider: null
   # Use exact model names/IDs and provider names supported by the runtime.
@@ -43,7 +58,10 @@ team:
   unavailable_model_policy: "hold" # no silent substitution
   one_writer_per_branch: true
   one_isolated_workspace_per_worker: true
-  ownership_ledger: "REQUIRED_LOCATION_OR_ORCHESTRATOR_RECORD"
+  ownership_ledger: "REQUIRED_DURABLE_LOCATION_OR_ORCHESTRATOR_RECORD"
+  # Approved provider usage/cost restrictions, including any paid launches.
+  # Null is not authorization to spend or dispatch.
+  approved_cost_limits: null
 scope:
   max_pr_changed_lines: 3000
   one_logical_change_per_pr: true
