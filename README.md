@@ -1,7 +1,7 @@
 # MonkeyRex — Lightweight AI Development Framework
 
 <p align="center">
-  <img src="assets/monkeyrex.png" alt="MonkeyRex: a monkey riding a friendly green T-Rex" width="220" />
+  <img src="assets/monkeyrex-march.gif" alt="MonkeyRex: a monkey riding a friendly green T-Rex" width="220" />
 </p>
 
 <p align="center"><strong>MonkeyRex — You lead. Your AI agents build.</strong></p>
