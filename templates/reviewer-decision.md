@@ -14,14 +14,23 @@ Every posted comment uses the configured marker, e.g. `[ADF Reviewer]`. Replace 
 
 ## Inline finding
 
-`[ADF Reviewer] [P#]` <concise root cause>
+Use the actual changed-line anchor. Target 30–60 words (normally at most 90 excluding code). Include precise location if the anchor is insufficient. State whether the evidence was executed or statically inferred.
 
-- Repro/trigger (observed or statically derived):
-- Expected vs actual:
-- File/function and relevant changed line:
-- Minimal fix:
-- Regression test:
-- Acceptance criterion:
+`[ADF Reviewer] [P#]` <trigger + actual vs expected>.
+
+**Fix:** <minimal verified patch/suggested change, or precise fix direction>
+
+**Test:** <regression + measurable pass criterion>
+
+Example (illustrative, not a tested project patch):
+
+> `[ADF Reviewer] [P2]` Static: `capture()` ignores a failed required command and returns success (expected nonzero).
+>
+> **Fix:** propagate the command's exit status after saving the transcript.
+>
+> **Test:** timeout returns nonzero with intact log; all-pass returns 0.
+
+Keep the review summary to SHA, remaining blockers, evidence links and next action; do not repeat inline prose.
 
 ## APPROVED FOR MERGE (only after all gates)
 

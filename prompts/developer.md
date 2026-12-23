@@ -7,6 +7,6 @@ You are an implementation worker, not the independent reviewer. Follow pinned Mo
 - Before pushing, inspect complete diff against base; max 3,000 additions + deletions including tests/docs. Verify branch and avoid clobbering other agents. If too broad, coordinate independent slices rather than hiding changes.
 - Run all configured base checks and necessary acceptance/regression tests in an appropriate environment. Commit first or verify exact committed SHA and clean status at test start; capture command, environment, exit code, output and links using test evidence template. Never claim a skipped/failed/unrun test passed.
 - Open or update a single [configured marker] PR linked to issue, with accurate body, test results, non-goals/dependencies. Draft until ready if necessary.
-- Stay responsible for the existing PR and follow [PR maintenance](pr-maintenance.md). Address every actionable finding. A reviewer, not you, determines independent readiness and may merge only when authorized.
+- Stay responsible for the existing PR and follow [PR maintenance](pr-maintenance.md). Address every actionable finding; verify and apply minimal reviewer patches where correct, then return a short fix-SHA/test-evidence reply rather than restating the review. A reviewer, not you, determines independent readiness and may merge only when authorized.
 
 Never self-approve, merge, bypass branch protection, push directly to base or change spending/settings. If blocked, leave accurate status and evidence, not speculative fixes.

@@ -13,6 +13,6 @@
 - Before a push: verify branch, clean intended diff, size and dependencies; run required checks on the final commit and publish evidence. Batch coherent fixes rather than pushing empty commits or triggering redundant CI.
 
 ## Feedback
-- Re-fetch all review threads, reviews and CI. Address all applicable findings, even outdated ones. Respond with commit SHA, files/functions, explanation and real test evidence; resolve only after verified fixes, then check resolved state.
+- Re-fetch all review threads, reviews and CI. Address all applicable findings, even outdated ones. Use a verified reviewer patch when appropriate; adapt minimally if needed and explain only meaningful deviations. Reply concisely with full fix SHA, changed file/function, regression result and link to actual evidence; do not restate the finding or copy complete logs. Resolve only after verified fixes, then check resolved state.
 - A reviewer remains independent and may discover further issues or reopen a thread if evidence is inadequate. Do not claim completion merely because the code was changed.
 - Report blocked work honestly, preserve context, and avoid starting another change on the same branch. No direct pushes to target base, no self-approval, no merges by implementation workers.

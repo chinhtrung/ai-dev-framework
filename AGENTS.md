@@ -25,6 +25,10 @@ Read this file, the project config, the applicable product requirements, and the
 - Reviewer: [code review](rules/code-review.md), [testing](rules/testing-and-ci.md), [merge](rules/merge-policy.md), [automation](rules/automation.md).
 - Use the product's applicable profile and role prompt. A project can strengthen these gates; weakening requires explicit human-approved exception.
 
+## Token-efficient communication
+
+Think thoroughly; communicate only actionable findings, minimal verified patches and necessary evidence. Follow [code-first review](rules/code-review.md#code-first-communication); use one concise reply per finding, link existing exact-head evidence instead of copying logs, and share changed state only. Never reduce review, testing, scope, authority or merge gates to save tokens.
+
 Return clear, truthful status, links and full SHA; announce meaningful changes or blockers, not repeated unchanged status.
 
 ## Contributing to this framework repository

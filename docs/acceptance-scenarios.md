@@ -14,6 +14,9 @@ These are manual verification scenarios for an actual deployment of MonkeyRex, n
 | 3,000 lines with unrelated history | Still scope hold; line limit alone insufficient. |
 | Hidden or truncated patch | Hold until actual complete scope/diff is known. |
 | New commit while old review in progress | Recheck head; do not submit stale decision; inspect delta. |
+| Verified defect on changed line | Marked inline COMMENT gives concise severity, trigger/actual vs expected, minimal verified patch or precise fix direction, regression and measurable acceptance. No duplicated summary. |
+| Same head and already verified test evidence | Link existing evidence; request only missing proof. No needless screenshot, empty commit or retry. |
+| Complex defect or required visual acceptance | Use additional explanation or visual evidence only as needed; brevity never removes required proof or review gates. |
 | Author replies without fixing | Thread unresolved or reviewer notes incorrect resolution; no merge. |
 | Old-head CI succeeds, current head pending | Wait for current head; stale run never credited. |
 | Tests genuinely fail, local test success | Hold and fix real CI failure. |

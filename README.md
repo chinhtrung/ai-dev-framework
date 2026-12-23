@@ -19,6 +19,7 @@ The monkey represents **you, the project owner**. The dinosaurs represent your A
 - **No extra runtime:** reuse your existing coding agents — no framework-specific SDK, daemon or orchestration service.
 - **Focused context:** load relevant rules, role prompts, issue requirements and affected code instead of repeatedly scanning the entire project.
 - **Less duplicated work:** reuse approved project settings, keep one owner per PR, and review deltas and changed evidence instead of starting over.
+- **Code-first communication:** reviewers provide concise, actionable fixes; developers and QA return short exact-head evidence links instead of repeating explanations or logs.
 - **Scale when needed:** choose the agent count and models that fit your project and budget.
 
 Designed to reduce unnecessary token use and coordination overhead without weakening QA, independent review or required tests. Actual token consumption depends on the task, agent runtime, models and concurrency; no comparative savings have been benchmarked.
