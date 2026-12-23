@@ -13,6 +13,12 @@ Use project-configured commands for basic lint/static analysis, type/compile, un
 - While any relevant job is queued/pending/in progress, wait. Genuine build, lint, test, or other CI failures must be fixed and reverified; local success cannot erase them. Unknown failures or missing CI without verified exception mean HOLD.
 - CI success alone is not review/acceptance success. If evidence arrives for the same head, re-evaluate. If a run completes for an older SHA, do not credit current head.
 
+## Anti-idle watchdog (default 15 minutes)
+
+- While an assigned PR is waiting for CI with no job start or meaningful status progress for `automation.ci_idle_minutes` (default 15), recheck actual runs/checks and review threads once. If billing was previously confirmed and the same no-start pattern persists, treat it as **suspected billing** for scheduling work only, not as verified CI failure evidence.
+- Do not wait idly: continue actionable review fixes, required local tests/evidence on the exact current head, or other independent authorized work. If CI is actually pending/running, leave its merge gate waiting; if it genuinely failed, fix it. Do not cancel, retry, push empty commits, or spend more to unstick CI.
+- Timeout alone never enables fallback, implies PASS, or permits merge. Only the verified billing/no-start evidence and owner approval below can enable fallback. If still unverified, retain a CI HOLD and request only missing proof; report changed state once. Keep the PR owner and monitoring; use free slots or an explicit safe handoff for independent work.
+
 ## Optional quota/billing fallback (disabled unless owner explicitly enables)
 - Keep normal CI within the owner's approved free/included allowance. Do not change budgets, enable paid overages, buy plans, modify workflows/settings, use paid runners or create unnecessary retries/empty commits.
 - Fallback applies ONLY when reliable current evidence shows the relevant CI jobs **did not start** because of quota/billing/payment/spending-limit restrictions. A failure with no logs/steps is not, on its own, definitive proof. Check actual runs and authoritative provider warning for current blocker; prior billing evidence may corroborate, not permanently exempt unrelated runs.
