@@ -26,7 +26,7 @@
 ## CI
 - Exact-head PR/push run links and actual status/conclusion:
 - Relevant job logs:
-- If local fallback is enabled: direct current evidence that quota/billing prevented job start, actual unavailable run status, and all replacement local command outputs. Never label CI green.
+- If local fallback is enabled: approved mode and direct current run/job evidence of non-execution (runner assignment, steps, terminal status, logs or warning), actual unavailable run status, and all replacement local command outputs. State billing only if verified. Never label CI green.
 - Failed/skipped/unrun/mismatched checks and reason:
 - Limitations and remaining unverified criteria:
 
