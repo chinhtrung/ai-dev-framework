@@ -10,6 +10,7 @@
 ## Catch-up
 - If runtime supports it, schedule periodic reconciliation (default hourly) to enumerate ALL open PRs, with pagination. Compare head SHA, last review, unresolved threads and CI/check status; detect new evidence, missed work and long wait.
 - Give a recently delivered webhook a 10-minute grace window by default; this does not supersede a documented urgent owner intervention. For unchanged findings, do not repeat notifications. Outside-marker PRs are report-only unless a specific metadata exception is authorized.
+- At the configured CI idle threshold (default 15 minutes), apply the [anti-idle watchdog](testing-and-ci.md#anti-idle-watchdog-default-15-minutes) during actual active polling or catch-up. A single concise nudge to the assigned developer may be used when authorized and useful; deduplicate against the same head/waiting state. Time passing alone is not new CI evidence and never authorizes merge.
 - New evidence or changed blocker may trigger action; time passing alone is not new evidence. Report a newly overdue review once under configured threshold, not every scan.
 - Persistent webhook remains enabled after successful/empty/failed runs; do not pause/delete it unless owner requests or system explicitly mandates. If a tool is unavailable, retain hold and report material capability loss; don't invent background monitoring.
 - Use authorized credentials/tools only; where no supported listener exists, poll while session remains active at configured interval (default 5 minutes). Do not claim polling continues after runtime exits.
