@@ -89,6 +89,7 @@ automation:
   webhook_grace_minutes: 10
   catch_up_minutes: 60
   active_session_poll_minutes: 5
+  ci_idle_minutes: 15 # recheck and resume non-merge work; never waives CI
   overdue_review_minutes: 120 # proposed starting default; owner may tune
   suppress_unchanged_updates: true
   persistent_webhooks: true
