@@ -15,6 +15,7 @@ Read PR metadata, head/base SHA, size and file list, linked requirements and iss
 - Prefer a minimal, context-checked replacement snippet or supported GitHub suggested change when confident it fixes the root cause. Otherwise give a precise fix direction; never guess a patch, rewrite unrelated code or apply the author's fix yourself.
 - Group new findings into one COMMENT review when practical; keep its summary to the full head/base SHA, changed blockers and next action. Link existing threads instead of repeating their findings. No filler, routine praise or unchanged-status comments.
 - On follow-up, verify code and new evidence, inspect affected delta and reply only to remaining/new issues. Reuse verified evidence for the same SHA and scope; ask for the specific missing evidence. Do not demand screenshots when code/test/log evidence suffices; use visual evidence only when necessary to verify visual acceptance. Do not require log-only/empty commits or redundant CI runs.
+- Apply [unit-first test selection](testing-and-ci.md#unit-first-lean-integration-shared-e2e). Group findings, identify uncovered risks, and request the lowest sufficient regression layer. Reuse shared integration/E2E coverage and targeted results during iteration; reserve the full required verification for merge readiness. Avoid unnecessary evidence tooling.
 - Concision is a presentation rule, never a reason to skip independent review, regression tests, required evidence, thread verification or merge gates. Use the [reviewer template](../templates/reviewer-decision.md).
 
 ## Follow-up

@@ -10,7 +10,7 @@
 - Reproduce a defect before fixing when feasible; record pre-fix failure. Add a focused regression that fails without the fix and passes with it. For new features, verify positive, negative and lifecycle paths as applicable.
 - Do not alter unrelated UI/art, product balance, infrastructure, workflows or dependencies; riskier changes need explicit scope and approval. Avoid speculative refactors and unrelated formatting.
 - Use the supported dependency manager and pinned toolchain. Never hide failures by silencing errors, adding permissive fallbacks, weakening assertions, skipping tests or increasing timeouts without a root-cause justification.
-- Before a push: verify branch, clean intended diff, size and dependencies; run required checks on the final commit and publish evidence. Batch coherent fixes rather than pushing empty commits or triggering redundant CI.
+- Before a push: verify branch, clean intended diff, size and dependencies; run focused tests for intermediate fixes. Before merge readiness, run all required checks on the final clean commit and publish evidence. Follow [unit-first test selection](testing-and-ci.md#unit-first-lean-integration-shared-e2e). Batch coherent fixes and avoid redundant runs, empty pushes and custom evidence runners.
 
 ## Feedback
 - Re-fetch all review threads, reviews and CI. Address all applicable findings, even outdated ones. Use a verified reviewer patch when appropriate; adapt minimally if needed and explain only meaningful deviations. Reply concisely with full fix SHA, changed file/function, regression result and link to actual evidence; do not restate the finding or copy complete logs. Resolve only after verified fixes, then check resolved state.

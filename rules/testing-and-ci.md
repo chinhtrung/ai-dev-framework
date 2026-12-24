@@ -1,9 +1,23 @@
 # Testing, exact-head evidence and CI
 
+## Unit-first, lean integration, shared E2E
+
+- Cover new or changed logic and its relevant edge cases with deterministic unit tests. Reuse adequate existing coverage. For a regression, prefer the lowest layer that reproduces the actual defect. A purely visual change without new logic needs a relevant visual smoke check; capture images only when necessary for visual acceptance.
+- Add integration tests when an interaction between modules, services or contracts has a risk that units do not cover. Default to one or two shared happy paths per flow. Add specific additional cases for uncovered risk (especially security, networking, persistence and concurrency) or mandatory acceptance.
+- Maintain a small shared E2E suite for critical user journeys. Extend it only when lower layers cannot observe a material risk or product acceptance explicitly requires it. Do not duplicate the same assertions across layers, impose test-count/coverage quotas or expand into unrelated features.
+- Run focused tests while implementing and responding to reviews. Batch coherent fixes, report targeted results on intermediate heads, and verify the configured full suite and mandatory regression/acceptance before merge readiness on the final clean head. An intermediate targeted result does not satisfy the merge gate. Reuse valid same-head evidence; verify a changed head. Required CI and product-specific tests remain mandatory.
+- Use existing runners and shared test infrastructure. Publish direct logs or linked artifacts on the exact tested SHA; avoid per-PR evidence scripts, tests of unnecessary evidence tooling and log-only commits. If evidence is missing, ask for the specific gap. Never skip or weaken a mandatory test to save tokens.
+
+Examples:
+- A pure styling change: inspect the affected rendered view and reuse existing smoke coverage.
+- A timed gameplay effect: unit-test timing and state transitions with a fake clock; use a shared browser flow to check actual control loss and recovery.
+- A network authorization change: unit-test permission decisions and verify relevant cross-client denial or leakage paths in integration or E2E when units cannot prove the boundary.
+- An intermediate fix with adequate targeted results but no full suite on that SHA: continue review; hold merge until the final clean-head requirements are met.
+
 ## Required evidence
 Use project-configured commands for basic lint/static analysis, type/compile, unit/integration, build and end-to-end/smoke checks where applicable, plus issue-specific regression and acceptance. A project may mark a category inapplicable only with documented rationale; never omit necessary tests to save cost. For example, a Node/pnpm project might require `pnpm check` and `pnpm test:e2e`; other stacks use their own commands.
 
-- Run relevant tests before push; final evidence must correspond to the committed full head SHA, branch, clean working tree (no uncommitted patches or generated changes that affect results), execution environment/toolchain, command, exit code, actual output/logs and artifact links. Include failed/skipped tests and why. A clean checkout of the SHA or equivalent reproducible workspace is preferred.
+- Run focused relevant tests before intermediate pushes; run the configured required suite before merge readiness. Final evidence must correspond to the committed full head SHA, branch, clean working tree (no uncommitted patches or generated changes that affect results), execution environment/toolchain, command, exit code, actual output/logs and artifact links. Include failed/skipped tests and why. A clean checkout of the SHA or equivalent reproducible workspace is preferred.
 - Regression must exercise the true user-facing or production execution path when acceptance requires it, not merely a synthetic fixture, debug counter, mocked success or manually injected state that bypasses the behavior.
 - Reviewer verifies actual logs/artifacts and code/test config; ideally rerun required tests in a suitable isolated environment on exact head. A checklist, self-reported PASS, or approval phrase is not evidence.
 - If logs are incomplete, inconsistent, unrelated, for another SHA, or required tests skipped/failed, HOLD. Do not weaken assertions, count unrelated test outcomes or treat missing tests as passed.
