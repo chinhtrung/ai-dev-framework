@@ -30,4 +30,4 @@
 - Failed/skipped/unrun/mismatched checks and reason:
 - Limitations and remaining unverified criteria:
 
-Attach complete appropriate logs via approved private artifact storage or an approved stable comment/artifact reference. Link that exact-head record from each relevant review thread instead of duplicating it; never commit a self-referential log just to document the already-tested head. Summary alone is not evidence. Reviewer must verify independently.
+During iteration, provide focused results and identify any mandatory checks still pending. Before merge readiness, complete this record for the final clean head. Reuse existing runners and do not create per-PR evidence tooling. Attach complete appropriate logs via approved private artifact storage or an approved stable comment/artifact reference. Link that exact-head record from each relevant review thread instead of duplicating it; never commit a self-referential log just to document the already-tested head. Summary alone is not evidence. Reviewer must verify independently.
