@@ -56,6 +56,7 @@ MonkeyRex is instruction-driven: actual agent launches, automation and repositor
 
 - [Master prompt](prompts/master.md) · [Takeover](prompts/takeover.md)
 - [Detailed setup](docs/bootstrap.md) · [Project configuration](templates/project-config.yaml)
+- [Agent inactivity watchdog](rules/automation.md#agent-inactivity-watchdog) · One PR reminder after 15 minutes of silence, then one owner alert if intervention is needed two hours later. Requires an authorized monitor.
 - [Agent rules](AGENTS.md) · [Role prompts](prompts/) · [Core policies](rules/)
 
 ## 🤝 Contribute to MonkeyRex
