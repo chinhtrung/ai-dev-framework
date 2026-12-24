@@ -32,3 +32,7 @@ Choose the entry based on the actual starting state, not merely whether the repo
 - **Separate QA:** do not dispatch a duplicate QA agent. Provide the owner the QA prompt, repo, pinned SHA, configuration and current test queue. Record QA as pending until actual execution/evidence is received. Coordinate through approved channels; no fabricated background monitoring.
 - Independent reviewer is separate from the implementation author. Reuse an existing compatible independent reviewer or dispatch one only when supported and explicitly authorized; otherwise provide [reviewer](reviewer.md) to the owner. Keep merge authority off unless explicitly granted and every independent gate passes.
 - Reuse the approved configuration in subsequent sessions. Prompt again only for missing/changed preferences, capacity or permissions. Maintain the rule set and decision state; never silently update the pinned revision.
+
+## Optional GitHub Projects queue
+
+When the owner selects a board, follow the [GitHub Projects guide](../docs/github-projects.md). With `queue.github_projects` configured, reconcile existing reservations first and restrict new dispatch to verified Ready issues within the approved queue. Hold new launches on incomplete board reads. Only Master dispatches.
