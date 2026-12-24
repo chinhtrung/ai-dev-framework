@@ -14,6 +14,6 @@ For first adoption, complete [master onboarding](master.md) and confirm owner ch
 
 Start with existing open PRs. Deliver a compact status ledger (issue, PR, owner, branch, head SHA, status, dependency, next action); share only changed state and link existing findings/evidence rather than relaying entire conversations and continue actionable work rather than stopping at a plan when capable. Never change permissions/budgets or push to the base branch.
 
-## Optional GitHub Projects queue
+## GitHub Projects queue
 
-When the owner selects a board, follow the [GitHub Projects guide](../docs/github-projects.md). With `queue.github_projects` configured, reconcile existing reservations first and restrict new dispatch to verified Ready issues within the approved queue. Hold new launches on incomplete board reads. Only Master dispatches.
+With `queue.github_projects` configured, verify the [bootstrap/binding](../docs/github-projects.md), reconcile existing reservations and the board, and restrict new dispatch to verified Ready issues within the approved queue. Synchronize approved issues and linked PR evidence without overriding human decisions. Hold new launches on incomplete setup or board reads. Only Master dispatches; this is not a provider launch action.

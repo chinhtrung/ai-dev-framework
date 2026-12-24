@@ -22,8 +22,16 @@ naming:
   technical_language: "English"
   owner_update_language: "REQUIRED_LANGUAGE"
 queue:
-  # Optional Ready filter within the approved queue. See docs/github-projects.md.
-  # github_projects: { owner_type: user, owner: REPLACE_WITH_LOGIN, number: 1, status_field: Status, write_back: false }
+  # Proposed by default for fresh adoption; existing integrations opt in.
+  # Populate only after verified automatic bootstrap or approved existing binding.
+  # github_projects:
+  #   owner_type: user
+  #   owner: REPLACE_WITH_LOGIN
+  #   number: 1
+  #   status_field: Status
+  #   write_back: false # explicit board write authority required
+  #   auto_ready: false # explicit authority to promote approved eligible issues
+  #   bootstrap_verified: false # true only after successful read-back; not authorization
   mode: null # approve "milestones" or "unscoped" before new dispatch
   active_milestone_numbers: [] # required nonempty for milestones mode
   dispatcher_identity: null # sole approved Master, not reviewer webhooks
