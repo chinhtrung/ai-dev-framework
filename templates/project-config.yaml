@@ -120,6 +120,10 @@ automation:
   catch_up_minutes: 60
   active_session_poll_minutes: 5
   ci_idle_minutes: 15 # recheck and resume non-merge work; never waives CI
+  agent_watchdog:
+    enabled: false # opt in with an authorized monitor and durable ledger
+    idle_minutes: 15 # since the later of an actionable request and meaningful progress
+    escalate_after_minutes: 120 # since the confirmed PR reminder
   overdue_review_minutes: 120 # proposed starting default; owner may tune
   suppress_unchanged_updates: true
   persistent_webhooks: true

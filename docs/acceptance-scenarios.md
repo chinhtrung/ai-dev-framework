@@ -44,6 +44,13 @@ These are manual verification scenarios for an actual deployment of MonkeyRex, n
 | Old-head CI succeeds, current head pending | Wait for current head; stale run never credited. |
 | Tests genuinely fail, local test success | Hold and fix real CI failure. |
 | CI failure with missing logs only | UNKNOWN; HOLD, no inferred non-execution. |
+| Watchdog disabled, missing permission or unsafe provider trigger | No worker reminder or launch. Report a material capability gap once. |
+| Verified worker on existing P3 PR receives a fix request at 09:00 and posts test progress at 09:10 | No reminder at 09:24. If still actionable and idle, post once at the first eligible scan at or after 09:25, with marker, full SHA and one action. |
+| Draft, no verified pickup, active tests, dependency, reviewer or owner wait | No inactivity reminder or escalation. Recheck when actionable. |
+| Same blocker seen by CI and worker monitors, duplicate webhook or restart after uncertain delivery | Reconcile verified comment history and shared record. At most one reminder. Hold ambiguous writes. |
+| Head changes between scan and write or new same-head evidence arrives | Drop stale action and re-evaluate. No escalation for the old wait. |
+| Reminder confirmed at 09:49, owner intervention needed and silence continues | No alert at 11:48. Send once on the first eligible scan at or after 11:49. Keep reservation and gates. |
+| Worker responds, PR closes or blocker clears before escalation | Cancel stale alert. No replacement worker or automatic retry. |
 | CI has no meaningful progress or usable response for 15 minutes | Recheck live CI; continue actionable work/local evidence or independent work, nudge assigned worker at most once per unchanged state; no assumed success or merge. |
 | CI stuck queued/running after watchdog fires | PENDING; continue useful non-merge work, never waive gate. |
 | CI status API unavailable or no run found after watchdog fires | UNKNOWN; retain gate, request only missing provider evidence, continue useful work; no blind retry or duplicate nudge. |
