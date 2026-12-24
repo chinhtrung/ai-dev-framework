@@ -42,6 +42,8 @@ GitHub issues, PRs and milestones are the shared record, not execution engines. 
 
 ## Worker handoff
 
+For a provider change, follow the [worker protocol](../docs/worker-protocol.md). Keep one reservation across providers, preserve unpushed work and confirm the previous writer has stopped before transferring ownership. Quota exhaustion alone never authorizes an automatic switch.
+
 Use [the developer prompt](../prompts/developer.md) and [PR maintenance](../prompts/pr-maintenance.md). Provide the real issue link, approved pinned framework revision, priority/difficulty, confirmed model/provider, unique reservation, internal branch, base/full SHA, expected owned paths, allowed scope, acceptance, non-goals, actual required test commands and dependencies. The worker verifies claim/branch/base before editing, opens one marked PR, reports exact-head test evidence and waits for independent review. Conflicts are handled in its own branch per [parallel agent policy](parallel-agents.md#dependencies-and-conflict-resolution), never by overwriting other agents. No self-merge.
 
 No dispatch rule weakens [scope](pull-request.md), [testing/CI](testing-and-ci.md), [review](code-review.md), or [merge](merge-policy.md) gates. Follow configured project budget, authorization and restrictions.
