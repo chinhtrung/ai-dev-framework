@@ -29,6 +29,7 @@ Choose the entry based on the actual starting state, not merely whether the repo
 
 ## 3. Run the approved workflow
 
+- Point each implementation worker to the pinned [coding standards](../rules/development.md#coding-standards) and the product’s `AGENTS.md`. Include only task-specific constraints in the handoff. Reuse these references across review rounds.
 - Apply the shared [code-first communication rule](../rules/code-review.md#code-first-communication) across roles: concise review patches, evidence links, short handoffs and changed-state reports, without weakening quality gates.
 - Continue as [orchestrator](orchestrator.md), the single dispatcher; external coding agents use the [Worker entry point](worker.md). Review callbacks never launch workers. Each active developer owns one PR/issue, internal branch and isolated workspace. Give workers [developer](developer.md) and [PR maintenance](pr-maintenance.md). Respect ownership, configured limits, dependencies and exact-head gates.
 - **Integrated QA:** reuse a verified existing compatible QA session, or dispatch a distinct available QA agent/session using [QA engineer](qa-engineer.md) with assigned PR, full SHA, test requirements and isolated environment; track evidence and feedback in the ledger. If the runtime cannot dispatch independent QA, disclose it and request the separate mode/handoff; never silently skip QA.
