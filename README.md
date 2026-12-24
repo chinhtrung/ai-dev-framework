@@ -4,34 +4,26 @@
   <img src="assets/monkeyrex-march.gif" alt="MonkeyRex: a monkey riding a friendly green T-Rex" width="220" />
 </p>
 
-<p align="center"><strong>GitHub-first. AI provider-agnostic.</strong></p>
+<p align="center"><strong>MonkeyRex — You lead. Your AI agents build.</strong></p>
 
-**Keep your project moving when you switch coding agents.** MonkeyRex gives your team a shared workflow for GitHub Issues, Projects and pull requests. A new worker can pick up the same branch, see what passed and find the next open review thread without access to the previous agent’s chat.
+## 🔌 Start with one prompt
 
-Use the prompts with your existing tools. Automatic pickup requires a running coordinator and an authorized way to launch the selected provider.
-
-## 🔌 Plug in the workflow
-
-Open your project in Cursor, Claude Code, Codex or another coding agent with access to GitHub. Describe what you want to build or achieve, then paste this **one prompt**:
+Open your project in Cursor, Codex, Claude Code or another AI coding tool with GitHub access. Paste this prompt and tell your agent what you want to build.
 
 ```text
-Integrate MonkeyRex (https://github.com/chinhtrung/monkeyrex)
-into this project as my development framework.
-Read its master prompt (prompts/master.md) and follow its rules.
-Inspect the current project and automatically choose Start Fresh,
-Takeover, or resume an existing approved MonkeyRex setup.
-Preserve existing work and approved settings. Bootstrap or reuse a
-GitHub Project for this repository, reconcile existing issues and PRs,
-and propose any missing backlog from approved requirements. Ask only
-for missing approvals, then perform the authorized setup and coordinate
-Ready work, QA and independent review within approved limits.
-Keep handoffs on GitHub. Tell me which providers support automatic
-pickup in this environment and which require a manual start.
+Use https://github.com/chinhtrung/monkeyrex as the development framework
+for this project. Follow prompts/master.md and guide me through setup.
 ```
 
-On first use, Master proposes the board, backlog and team together. Once authorized, it uses available GitHub tools to create or reuse the Project and sync approved issues. Move a task to **Ready** for the coordinator to check dependencies, ownership and capacity.
+Your agent checks what’s already there and proposes a plan for your approval. If you’ve already set up MonkeyRex, it picks up where you left off.
 
 ## How it works
+
+MonkeyRex gives your lead agent (Master) the instructions to act as an **orchestrator**. Master breaks your goal into issues, assigns work and coordinates testing and independent review.
+
+The workflow is **GitHub-first and provider-agnostic**. Issues describe the goal. Pull requests record changes, test results and next steps so another agent can continue without the original chat.
+
+Move an issue to **Ready** on your GitHub Project board for Master to check dependencies, ownership and capacity. Automatic pickup requires a running coordinator with permission and tools to launch the worker. Otherwise, Master prepares a handoff for a manual start.
 
 ```mermaid
 flowchart TD
@@ -56,7 +48,7 @@ Fresh projects and existing teams use the same rules:
 
 Existing MonkeyRex projects resume their approved configuration and pinned revision instead of onboarding again.
 
-## Reference
+## Technical reference
 
 - [Worker protocol](docs/worker-protocol.md) · Check provider capabilities and transfer an existing PR
 
