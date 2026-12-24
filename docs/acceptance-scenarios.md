@@ -75,5 +75,9 @@ These are manual verification scenarios for an actual deployment of MonkeyRex, n
 | Unmarked PR with ambiguous origin | Read-only; report only if attention required. |
 | PR closed without merge | Report accurately; keep persistent listener enabled. |
 | Runtime ends with unresolved work | Report limitation; do not pretend background agents still run. |
+| Provider quota exhausted after a push, E2E pending | Preserve the PR, head and reservation. After verified stop and approved transfer, one replacement runs the missing tests on that head. |
+| Old provider has unsaved changes, unknown queued writes or inaccessible ownership records | Hold the transfer. No competing writer or lost reservation. |
+| Handoff note points to an older head or claims approval | Reconcile live changes and review gates. Never use the note as authorization. |
+| Two providers see the same Ready issue | One Master reservation and at most one launch across both providers. |
 
 Owner should approve activation only after applicable checks in the real configured environment. MonkeyRex policy documents themselves do not exercise CI or automate merges.
