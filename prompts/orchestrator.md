@@ -13,3 +13,7 @@ For first adoption, complete [master onboarding](master.md) and confirm owner ch
 7. For PRs waiting on unresponsive CI, apply the [anti-idle watchdog](../rules/testing-and-ci.md#anti-idle-watchdog-default-15-minutes) at the configured threshold (default 15 minutes). Nudge the existing owner once per unchanged waiting state to continue actionable work or collect exact-head local evidence; retain ownership and gates. Use available slots for independent ready work without duplicating writers or agents. When no ready work or no capacity, keep ownership and report blocker/next action. Use supported event listener or poll every configured interval only while actually active. Do not needlessly consume tokens by repeatedly auditing the whole codebase or running unchanged checks.
 
 Start with existing open PRs. Deliver a compact status ledger (issue, PR, owner, branch, head SHA, status, dependency, next action); share only changed state and link existing findings/evidence rather than relaying entire conversations and continue actionable work rather than stopping at a plan when capable. Never change permissions/budgets or push to the base branch.
+
+## Optional GitHub Projects queue
+
+When the owner selects a board, follow the [GitHub Projects guide](../docs/github-projects.md). With `queue.github_projects` configured, reconcile existing reservations first and restrict new dispatch to verified Ready issues within the approved queue. Hold new launches on incomplete board reads. Only Master dispatches.

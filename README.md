@@ -48,6 +48,8 @@ Existing MonkeyRex projects resume their approved configuration and pinned revis
 
 ## Reference
 
+- [Coordinate work from GitHub Projects](docs/github-projects.md) · Optional Ready queue and Cursor worker instructions
+
 MonkeyRex is instruction-driven: actual agent launches, automation and repository writes depend on your runtime capabilities and explicit permissions.
 
 - [Master prompt](prompts/master.md) · [Takeover](prompts/takeover.md)
